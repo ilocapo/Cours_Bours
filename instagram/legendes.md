@@ -38,11 +38,11 @@ Vous êtes déjà venue ? Votre avis aide les prochaines clientes : cherchez ZST
 ---
 # Série 2 (posts 6 à 10)
 
-## Post 6 — Carrousel « Quatre motifs, quatre styles » (6-tendances-motifs-01 à 07)
-Les motifs du moment, réalisés au salon : fulani en étoile, boho braids, nattes en courbes, twists en carrés.
+## Post 6 — Carrousel « Quatre styles, au salon » (6-tendances-motifs-01 à 06)
+Les styles du moment, réalisés au salon : boho braids, tissage, nattes collées, retwist.
 Dites-nous celui qui vous plaît, par message privé. On vous dit ce qui est possible et combien de temps cela prend.
 
-#fulani #bohobraids #nattescollees #twists #coiffureafro #cotonou #zstbeautycenter
+#bohobraids #tissage #nattescollees #retwist #coiffureafro #cotonou #zstbeautycenter
 
 ## Post 7 — Carrousel « Le massage des pieds, à quoi ça sert ? » (7-bienfaits-massage-pieds-01 à 05)
 Il détend, il peut aider à soulager les jambes, la pédicure prend soin des ongles et de la peau, et le gommage au sel adoucit. Vos pieds portent tout le jour : chouchoutez-les. Vous pouvez le faire chez ZST, à Fidjrossè.

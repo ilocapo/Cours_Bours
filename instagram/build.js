@@ -133,17 +133,16 @@ const posts = {
   "6-tendances-motifs": [
     slide("noir", `${logoTop("Coiffure")}
       <div class="grow" style="display:flex;flex-direction:column;justify-content:center;gap:46px">
-        <div class="lb dim">Les tendances du moment</div>${title(["Quatre motifs,", "quatre styles."], 140)}<img src="${trait("souligne")}" style="width:56%"></div>`, 1, 7),
-    photoSlide("Fulani", ret("s4-fulani-motif-etoile.jpg"), "29% 4%", "Fulani en étoile", "Des nattes collées dessinent une étoile sur le dessus. Les longues tresses finissent avec des perles.", 2, 7, 190),
-    photoSlide("Boho braids", ret("s2-boho-braids-chatain.jpg"), "50% 25%", "Boho braids", "Des tresses longues, avec des mèches ondulées laissées libres. Ici, une raie en losanges.", 3, 7),
-    photoSlide("Nattes collées", ret("nattes-collees-profil.jpg"), "50% 25%", "Nattes en courbes", "Des nattes collées qui dessinent des courbes sur la tête. Un motif net, qui tient bien.", 4, 7),
-    photoSlide("Nattes et mèches", ret("r3-fulani-meches-blondes.jpg"), "50% 15%", "Mèches blondes", "Des nattes sur le côté, et des mèches blondes relevées en chignon.", 5, 7, 140),
-    photoSlide("Retwist", ret("s8-homme-twists.jpg"), "50% 25%", "Retwist en carrés", "Le resserrage des twists, avec les raies tracées en carrés. Une coiffure pour lui.", 6, 7),
+        <div class="lb dim">Les tendances du moment</div>${title(["Quatre styles,", "au salon."], 150)}<img src="${trait("souligne")}" style="width:56%"></div>`, 1, 6),
+    photoSlide("Boho braids", ret("s2-boho-braids-chatain.jpg"), "50% 20%", "Boho braids", "Des tresses longues, avec des mèches ondulées laissées libres. Ici, une raie en losanges.", 2, 6),
+    photoSlide("Tissage", ret("s11-perruque-lisse-cuivree.jpg"), "50% 30%", "Tissage", "Des cheveux longs et lisses, posés pour un résultat naturel. Ici, un châtain cuivré.", 3, 6),
+    photoSlide("Nattes", ret("s4-fulani-motif-etoile.jpg"), "29% 4%", "Nattes collées", "Des nattes qui dessinent un motif sur la tête, ici une étoile. Les longues tresses finissent avec des perles.", 4, 6, 190),
+    photoSlide("Retwist", ret("s8-homme-twists.jpg"), "50% 25%", "Retwist", "Le resserrage des twists, avec les raies tracées en carrés. Une coiffure pour lui.", 5, 6),
     slide("noir", `${logoTop("")}
       <div class="grow" style="display:flex;flex-direction:column;justify-content:center;gap:40px">
-        ${title(["Quel motif", "vous plaît ?"], 128)}
+        ${title(["Quel style", "vous plaît ?"], 128)}
         <p>Dites-nous ce que vous voulez, par message privé. On vous dit ce qui est possible et combien de temps cela prend.</p>
-        <img src="${trait("trait")}" style="width:100%;opacity:.6"><p class="dim">ZST Beauty Center · Fidjrossè</p></div>`, 7, 7),
+        <img src="${trait("trait")}" style="width:100%;opacity:.6"><p class="dim">ZST Beauty Center · Fidjrossè</p></div>`, 6, 6),
   ],
   "7-bienfaits-massage-pieds": [
     slide("noir", `${logoTop("Spa")}
