@@ -147,15 +147,16 @@ const posts = {
   "7-bienfaits-massage-pieds": [
     slide("noir", `${logoTop("Spa")}
       <div class="grow" style="display:flex;flex-direction:column;justify-content:center;gap:46px">
-        <div class="lb dim">Le massage des pieds</div>${title(["À quoi", "ça sert ?"], 170)}<img src="${trait("souligne")}" style="width:56%"></div>`, 1, 5),
-    qa("Bienfait 1", ["Il détend."], "Masser la plante du pied relâche les tensions. Beaucoup de personnes se sentent plus calmes après quelques minutes.", 2, 5),
-    qa("Bienfait 2", ["Il soulage", "les jambes."], "Après une longue journée debout ou en talons, un massage peut aider à retrouver des jambes plus légères.", 3, 5),
-    photoSlide("Bienfait 3", ret("spa-gommage-sel.jpg"), "50% 50%", "Le gommage au sel", "Le sel retire les peaux mortes. Les pieds sont plus doux et mieux préparés à un soin ou à un vernis.", 4, 5),
+        <div class="lb dim">Le massage des pieds</div>${title(["À quoi", "ça sert ?"], 170)}<img src="${trait("souligne")}" style="width:56%"></div>`, 1, 6),
+    qa("Bienfait 1", ["Il détend."], "Masser la plante du pied relâche les tensions. Beaucoup de personnes se sentent plus calmes après quelques minutes.", 2, 6),
+    qa("Bienfait 2", ["Il soulage", "les jambes."], "Après une longue journée debout ou en talons, un massage peut aider à retrouver des jambes plus légères.", 3, 6),
+    photoSlide("Bienfait 3", photo("presta-pedicure.jpg"), "50% 45%", "Vos pieds aussi", "Ils portent tout le jour. Chouchoutez-les. Une pédicure en prend soin : les ongles, la peau, et le vernis pour finir.", 4, 6),
+    photoSlide("Bienfait 4", ret("spa-gommage-sel.jpg"), "50% 50%", "Le gommage au sel", "Le sel retire les peaux mortes. Les pieds sont plus doux et mieux préparés à un soin ou à un vernis.", 5, 6),
     slide("dark", `${logoTop("")}
       <div class="grow" style="display:flex;flex-direction:column;justify-content:center;gap:40px">
         ${title(["Vous pouvez", "le faire", "chez ZST."], 128)}
-        <p>Massage des pieds et gommage, dans une cabine à part, à Fidjrossè. Réservez par message privé ou par WhatsApp.</p>
-        ${note("Soin de bien-être, pas un acte médical.")}</div>`, 5, 5),
+        <p>Massage des pieds, gommage et pédicure, à Fidjrossè. Réservez par message privé ou par WhatsApp.</p>
+        ${note("Soin de bien-être, pas un acte médical.")}</div>`, 6, 6),
   ],
   "8-faq": [
     slide("noir", `${logoTop("FAQ")}

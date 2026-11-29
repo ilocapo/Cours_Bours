@@ -45,7 +45,7 @@ Dites-nous celui qui vous plaît, par message privé. On vous dit ce qui est pos
 #fulani #bohobraids #nattescollees #twists #coiffureafro #cotonou #zstbeautycenter
 
 ## Post 7 — Carrousel « Le massage des pieds, à quoi ça sert ? » (7-bienfaits-massage-pieds-01 à 05)
-Il détend, il peut aider à soulager les jambes, et le gommage au sel adoucit la peau. Vous pouvez le faire chez ZST, dans une cabine à part, à Fidjrossè.
+Il détend, il peut aider à soulager les jambes, la pédicure prend soin des ongles et de la peau, et le gommage au sel adoucit. Vos pieds portent tout le jour : chouchoutez-les. Vous pouvez le faire chez ZST, à Fidjrossè.
 Soin de bien-être, pas un acte médical.
 
 #massage #spa #soinpieds #cotonou #zstbeautycenter
