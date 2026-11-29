@@ -65,6 +65,14 @@ const review = (text, author, i, n) => slide("iv", `
     <div class="lb">${author}</div>
   </div>`, i, n);
 
+
+const qa = (label, q, a, i, n) => slide("dark", `
+  ${logoTop(label)}
+  <div class="grow" style="display:flex;flex-direction:column;justify-content:center;gap:46px">
+    ${title(q, 108)}<img src="${trait("souligne")}" style="width:52%">
+    <p style="max-width:860px;font-size:42px">${a}</p></div>`, i, n);
+const note = (t) => `<p class="lb dim" style="font-size:21px;letter-spacing:.18em;margin-top:6px">${t}</p>`;
+
 const posts = {
   "1-quatre-univers": [
     slide("noir", `${logoTop("Fidjrossè · Cotonou")}
@@ -120,6 +128,63 @@ const posts = {
         ${title(["Vous êtes déjà", "venue ?"], 124)}
         <p>Votre avis aide les prochaines clientes. Cherchez ZST Beauty Center sur Google Maps et dites-nous comment cela s'est passé.</p>
         <img src="${trait("trait")}" style="width:100%;opacity:.6"><p class="dim">Fidjrossè, Cotonou</p></div>`, 6, 6),
+  ],
+
+  "6-tendances-motifs": [
+    slide("noir", `${logoTop("Coiffure")}
+      <div class="grow" style="display:flex;flex-direction:column;justify-content:center;gap:46px">
+        <div class="lb dim">Les tendances du moment</div>${title(["Quatre motifs,", "quatre styles."], 140)}<img src="${trait("souligne")}" style="width:56%"></div>`, 1, 6),
+    photoSlide("Fulani", ret("s4-fulani-motif-etoile.jpg"), "50% 22%", "Fulani en étoile", "Des nattes collées dessinent une étoile sur le dessus. Les longues tresses finissent avec des perles.", 2, 6),
+    photoSlide("Boho braids", ret("s2-boho-braids-chatain.jpg"), "50% 25%", "Boho braids", "Des tresses longues, avec des mèches ondulées laissées libres. Ici, une raie en losanges.", 3, 6),
+    photoSlide("Nattes collées", ret("nattes-collees-profil.jpg"), "50% 25%", "Nattes en courbes", "Des nattes collées qui dessinent des courbes sur la tête. Un motif net, qui tient bien.", 4, 6),
+    photoSlide("Twists", ret("s8-homme-twists.jpg"), "50% 25%", "Twists en carrés", "Des twists, avec les raies tracées en carrés. Une coiffure pour lui.", 5, 6),
+    slide("noir", `${logoTop("")}
+      <div class="grow" style="display:flex;flex-direction:column;justify-content:center;gap:40px">
+        ${title(["Quel motif", "vous plaît ?"], 128)}
+        <p>Dites-nous ce que vous voulez, par message privé. On vous dit ce qui est possible et combien de temps cela prend.</p>
+        <img src="${trait("trait")}" style="width:100%;opacity:.6"><p class="dim">ZST Beauty Center · Fidjrossè</p></div>`, 6, 6),
+  ],
+  "7-bienfaits-massage-pieds": [
+    slide("noir", `${logoTop("Spa")}
+      <div class="grow" style="display:flex;flex-direction:column;justify-content:center;gap:46px">
+        <div class="lb dim">Le massage des pieds</div>${title(["À quoi", "ça sert ?"], 170)}<img src="${trait("souligne")}" style="width:56%"></div>`, 1, 5),
+    qa("Bienfait 1", ["Il détend."], "Masser la plante du pied relâche les tensions. Beaucoup de personnes se sentent plus calmes après quelques minutes.", 2, 5),
+    qa("Bienfait 2", ["Il soulage", "les jambes."], "Après une longue journée debout ou en talons, un massage peut aider à retrouver des jambes plus légères.", 3, 5),
+    photoSlide("Bienfait 3", ret("spa-gommage-sel.jpg"), "50% 50%", "Le gommage au sel", "Le sel retire les peaux mortes. Les pieds sont plus doux et mieux préparés à un soin ou à un vernis.", 4, 5),
+    slide("dark", `${logoTop("")}
+      <div class="grow" style="display:flex;flex-direction:column;justify-content:center;gap:40px">
+        ${title(["Vous pouvez", "le faire", "chez ZST."], 128)}
+        <p>Massage des pieds et gommage, dans une cabine à part, à Fidjrossè. Réservez par message privé ou par WhatsApp.</p>
+        ${note("Soin de bien-être, pas un acte médical.")}</div>`, 5, 5),
+  ],
+  "8-faq": [
+    slide("noir", `${logoTop("FAQ")}
+      <div class="grow" style="display:flex;flex-direction:column;justify-content:center;gap:46px">
+        ${title(["Vos questions,", "nos réponses."], 140)}<img src="${trait("souligne")}" style="width:56%"></div>`, 1, 7),
+    qa("Question 1", ["Faut-il un", "rendez-vous ?"], "Non, mais c'est conseillé. Avec un rendez-vous, vous êtes sûre d'être prise à l'heure.", 2, 7),
+    qa("Question 2", ["Combien de temps", "pour une", "coiffure ?"], "Cela dépend de la coiffure. On vous donne la durée avant de commencer.", 3, 7),
+    qa("Question 3", ["Puis-je apporter", "mes mèches ?"], "Oui. Le salon peut aussi les fournir.", 4, 7),
+    qa("Question 4", ["Accueillez-vous", "les enfants ?"], "Oui. La coiffure est proposée aux femmes, aux hommes et aux enfants.", 5, 7),
+    qa("Question 5", ["Comment", "payer ?"], "Par espèces, par carte bancaire ou par MTN Mobile Money.", 6, 7),
+    slide("noir", `${logoTop("")}
+      <div class="grow" style="display:flex;flex-direction:column;justify-content:center;gap:40px">
+        ${title(["Une autre", "question ?"], 140)}
+        <p>Écrivez-nous en message privé, ou par WhatsApp au +229 (01) 67 70 35 35.</p><img src="${trait("trait")}" style="width:100%;opacity:.6"></div>`, 7, 7),
+  ],
+  "9-pour-lui-twists": [
+    slide("dark", `<div class="top"><span class="lb">Coiffure homme</span><span class="logo"><img src="${logo}"></span></div>
+      <div class="arch grow" style="margin:40px 0 46px;background-image:url(${ret("s8-homme-twists.jpg")});background-position:50% 25%"></div>
+      <div class="h" style="font-size:96px">Pour lui : <span class="it">twists.</span></div>
+      <p style="margin-top:12px;opacity:.88">Raies en carrés. Coiffure pour hommes, et aussi pour femmes et enfants.</p>`),
+  ],
+  "10-infos-pratiques": [
+    slide("noir", `${logoTop("Cotonou")}
+      <div class="grow" style="display:flex;flex-direction:column;justify-content:center;gap:46px">
+        ${title(["Infos", "pratiques."], 170)}<img src="${trait("souligne")}" style="width:56%"></div>`, 1, 5),
+    photoSlide("Où", photo("salon-logo-hd.jpg"), "50% 45%", "Fidjrossè, Cotonou", "4ème rue, en face de l'église Saint François d'Assise.", 2, 5),
+    qa("Quand", ["Du lundi", "au samedi."], "De 9 h à 20 h. Le dimanche, de 15 h à 20 h.", 3, 5),
+    qa("Réserver", ["Message privé,", "WhatsApp,", "téléphone."], "+229 (01) 67 70 35 35. Avec ou sans rendez-vous.", 4, 5),
+    qa("Payer", ["Espèces, carte,", "MTN Mobile Money."], "Trois façons de régler sur place.", 5, 5),
   ],
 };
 

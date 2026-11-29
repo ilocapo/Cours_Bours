@@ -34,3 +34,37 @@ Vos mots, repris tels quels depuis Google. Merci.
 Vous êtes déjà venue ? Votre avis aide les prochaines clientes : cherchez ZST Beauty Center sur Google Maps.
 
 #avisclients #cotonou #zstbeautycenter
+
+---
+# Série 2 (posts 6 à 10)
+
+## Post 6 — Carrousel « Quatre motifs, quatre styles » (6-tendances-motifs-01 à 06)
+Les motifs du moment, réalisés au salon : fulani en étoile, boho braids, nattes en courbes, twists en carrés.
+Dites-nous celui qui vous plaît, par message privé. On vous dit ce qui est possible et combien de temps cela prend.
+
+#fulani #bohobraids #nattescollees #twists #coiffureafro #cotonou #zstbeautycenter
+
+## Post 7 — Carrousel « Le massage des pieds, à quoi ça sert ? » (7-bienfaits-massage-pieds-01 à 05)
+Il détend, il peut aider à soulager les jambes, et le gommage au sel adoucit la peau. Vous pouvez le faire chez ZST, dans une cabine à part, à Fidjrossè.
+Soin de bien-être, pas un acte médical.
+
+#massage #spa #soinpieds #cotonou #zstbeautycenter
+
+## Post 8 — Carrousel FAQ « Vos questions, nos réponses » (8-faq-01 à 07) — à épingler
+Rendez-vous, durée d'une coiffure, mèches, enfants, paiement : les réponses à vos questions.
+Une autre question ? Écrivez-nous en message privé ou par WhatsApp au +229 (01) 67 70 35 35.
+
+#faq #cotonou #zstbeautycenter
+
+## Post 9 — Image seule « Pour lui : twists » (9-pour-lui-twists-01)
+Twists, raies en carrés. Coiffure pour hommes, et aussi pour femmes et enfants.
+Message privé ou WhatsApp pour réserver : +229 (01) 67 70 35 35.
+
+#coiffurehomme #twists #cotonou #zstbeautycenter
+
+## Post 10 — Carrousel « Infos pratiques » (10-infos-pratiques-01 à 05)
+Fidjrossè, Cotonou, 4ème rue, en face de l'église Saint François d'Assise.
+Du lundi au samedi de 9 h à 20 h, le dimanche de 15 h à 20 h. Avec ou sans rendez-vous.
+Espèces, carte bancaire ou MTN Mobile Money.
+
+#cotonou #fidjrosse #benin #zstbeautycenter
