@@ -31,10 +31,9 @@ export default function Home() {
           <Arch className="hero__arch" priority parallax={false} ratio="3 / 4.4" src={retouches.bohoDosLogo.src} alt={retouches.bohoDosLogo.alt} position={retouches.bohoDosLogo.position} sizes="(min-width: 1024px) 42vw, 40vw" />
 
           <div className="hero__card" id="concept">
-            <Title accent={1} className="hero__card-title" lines={["La maison qui", "prend le temps."]} />
+            <Title accent={1} className="hero__card-title" lines={["ZST Beauty Center,", "à Fidjrossè."]} />
             <p data-fade>
-              ZST, c’est quatre univers : la coiffure (tresses, soins des cheveux crépus), le spa et les massages, les ongles,
-              l’esthétique et le maquillage. Pour elle, pour lui, pour les enfants.
+              Coiffure, spa, ongles et esthétique, au même endroit.
             </p>
             <div className="hero__pictos" data-fade>
               {categories.map((c) => <Pastille key={c.id} name={c.picto} tone="ivoire" />)}
@@ -48,8 +47,8 @@ export default function Home() {
       <section className="sec sec--prune" id="salon">
         <div className="wrap">
           <Band tone="prune" size="lg" video={salonVideo}>
-            <Title lines={["Un lieu où l'on", "prend le temps."]} />
-            <p>Marbre, lumière douce et mains expertes : quatre univers sous un même toit, pour elle comme pour lui.</p>
+            <Title lines={["Un salon,", "quatre métiers."]} />
+            <p>Une équipe compétente, à l'écoute de vos envies. Avec ou sans rendez-vous.</p>
           </Band>
         </div>
       </section>
