@@ -14,7 +14,7 @@ export const site = {
   whatsapp: "2290167703535" as string | null,
   email: "contact@zstbeautycenter.com" as string | null,
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://zst-beauty-center-cotonou.vercel.app",
-  payments: ["Espèces", "Carte bancaire", "MTN Mobile Money"],
+  payments: ["Espèces", "MTN Mobile Money"],
   mapsUrl: "https://www.google.com/maps/search/?api=1&query=ZST+Beauty+Center+Fidjross%C3%A8+Cotonou",
   googleRating: { score: 4.1, count: 30 },
 };

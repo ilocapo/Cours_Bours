@@ -43,9 +43,9 @@ const logoTop = (right = "") => `<div class="top"><span class="logo"><img src="$
 const slide = (t, inner, i = 1, n = 1) => `<div class="s ${tone(t)}">${inner}${count(i, n, t)}</div>`;
 const title = (lines, size = 110, plume = true) => `<div class="h" style="font-size:${size}px">${lines.map((l, k) => (k === 0 && plume ? `<span class="pl">${l[0]}</span>${l.slice(1)}` : l)).join("<br>")}</div>`;
 
-const photoSlide = (label, img, pos, head, text, i, n) => slide("dark", `
+const photoSlide = (label, img, pos, head, text, i, n, z) => slide("dark", `
   <div class="top"><span class="lb">${label}</span><span class="logo"><img src="${logo}"></span></div>
-  <div class="arch grow" style="margin:40px 0 44px;background-image:url(${img});background-position:${pos}"></div>
+  <div class="arch grow" style="margin:40px 0 44px;background-image:url(${img});background-position:${pos}${z ? ";background-size:" + z + "%" : ""}"></div>
   <div class="h" style="font-size:92px">${head}</div><p style="margin-top:12px;opacity:.88">${text}</p>`, i, n);
 
 const methodSlide = (num, head, text, i, n) => slide("dark", `
@@ -78,7 +78,7 @@ const posts = {
     slide("noir", `${logoTop("Fidjrossè · Cotonou")}
       <div class="grow" style="display:flex;flex-direction:column;justify-content:center;gap:46px">
         <div class="lb dim">Coiffure · Spa · Ongles · Esthétique</div>${title(["Quatre univers,", "une adresse."], 150)}<img src="${trait("souligne")}" style="width:60%"></div>`, 1, 6),
-    photoSlide("Coiffure", ret("s4-fulani-motif-etoile.jpg"), "50% 22%", "Coiffure", "Tresses, nattes, tissages, perruques, coupes. Femmes, hommes, enfants.", 2, 6),
+    photoSlide("Coiffure", ret("nattes-collees-profil.jpg"), "50% 30%", "Coiffure", "Tresses, nattes, tissages, perruques, coupes. Femmes, hommes, enfants.", 2, 6),
     photoSlide("Spa", ret("spa-massage-pieds.jpg"), "50% 50%", "Spa", "Massages, gommages, soins des pieds. Dans une cabine à part.", 3, 6),
     photoSlide("Ongles", ret("ongles-amande-noir-or.jpg"), "50% 50%", "Ongles", "Manucure, pédicure, gel, french, nail art.", 4, 6),
     photoSlide("Esthétique", photo("salon-cabine-blanche.jpg"), "35% 50%", "Esthétique", "Soins du visage, épilation, sourcils, cils, maquillage.", 5, 6),
@@ -101,7 +101,7 @@ const posts = {
         ${title(["Passez nous", "voir."], 140)}
         <img src="${trait("souligne")}" style="width:52%">
         <div><div class="lb dim">Adresse</div><p style="margin-top:10px">Fidjrossè, Cotonou<br>4ème rue, en face de l'église<br>Saint François d'Assise</p></div>
-        <div><div class="lb dim">Horaires</div><p style="margin-top:10px">Lundi au samedi : 9 h à 20 h<br>Dimanche : 15 h à 20 h</p></div>
+        <div><div class="lb dim">Horaires</div><p style="margin-top:10px">Mardi au samedi : 9 h à 20 h<br>Dimanche : à partir de 12 h<br>Fermé le lundi</p></div>
         <div><div class="lb dim">Téléphone et WhatsApp</div><p style="margin-top:10px">+229 (01) 67 70 35 35</p></div>
       </div>`),
   ],
@@ -111,8 +111,8 @@ const posts = {
         ${title(["Réserver", "chez ZST."], 160)}<img src="${trait("souligne")}" style="width:56%">
         <p>Trois façons de nous joindre.</p></div>`, 1, 4),
     methodSlide("1", ["Par message", "privé."], "Écrivez-nous sur Instagram, @zst_beauty_center. Dites-nous la prestation et le jour qui vous convient.", 2, 4),
-    methodSlide("2", ["Par WhatsApp", "ou téléphone."], "+229 (01) 67 70 35 35<br>Du lundi au samedi de 9 h à 20 h, le dimanche de 15 h à 20 h.", 3, 4),
-    methodSlide("3", ["Avec ou sans", "rendez-vous."], "Vous pouvez venir sans rendez-vous. Le rendez-vous reste la meilleure façon d'être prise à l'heure.", 4, 4),
+    methodSlide("2", ["Par WhatsApp", "ou téléphone."], "+229 (01) 67 70 35 35<br>Du mardi au samedi de 9 h à 20 h, le dimanche à partir de 12 h. Fermé le lundi.", 3, 4),
+    methodSlide("3", ["Plutôt sur", "rendez-vous."], "Nous recevons généralement sur rendez-vous. Écrivez-nous pour réserver votre créneau.", 4, 4),
   ],
   "5-avis-clientes": [
     slide("noir", `${logoTop("Avis Google")}
@@ -133,16 +133,17 @@ const posts = {
   "6-tendances-motifs": [
     slide("noir", `${logoTop("Coiffure")}
       <div class="grow" style="display:flex;flex-direction:column;justify-content:center;gap:46px">
-        <div class="lb dim">Les tendances du moment</div>${title(["Quatre motifs,", "quatre styles."], 140)}<img src="${trait("souligne")}" style="width:56%"></div>`, 1, 6),
-    photoSlide("Fulani", ret("s4-fulani-motif-etoile.jpg"), "50% 22%", "Fulani en étoile", "Des nattes collées dessinent une étoile sur le dessus. Les longues tresses finissent avec des perles.", 2, 6),
-    photoSlide("Boho braids", ret("s2-boho-braids-chatain.jpg"), "50% 25%", "Boho braids", "Des tresses longues, avec des mèches ondulées laissées libres. Ici, une raie en losanges.", 3, 6),
-    photoSlide("Nattes collées", ret("nattes-collees-profil.jpg"), "50% 25%", "Nattes en courbes", "Des nattes collées qui dessinent des courbes sur la tête. Un motif net, qui tient bien.", 4, 6),
-    photoSlide("Twists", ret("s8-homme-twists.jpg"), "50% 25%", "Twists en carrés", "Des twists, avec les raies tracées en carrés. Une coiffure pour lui.", 5, 6),
+        <div class="lb dim">Les tendances du moment</div>${title(["Quatre motifs,", "quatre styles."], 140)}<img src="${trait("souligne")}" style="width:56%"></div>`, 1, 7),
+    photoSlide("Fulani", ret("s4-fulani-motif-etoile.jpg"), "29% 4%", "Fulani en étoile", "Des nattes collées dessinent une étoile sur le dessus. Les longues tresses finissent avec des perles.", 2, 7, 190),
+    photoSlide("Boho braids", ret("s2-boho-braids-chatain.jpg"), "50% 25%", "Boho braids", "Des tresses longues, avec des mèches ondulées laissées libres. Ici, une raie en losanges.", 3, 7),
+    photoSlide("Nattes collées", ret("nattes-collees-profil.jpg"), "50% 25%", "Nattes en courbes", "Des nattes collées qui dessinent des courbes sur la tête. Un motif net, qui tient bien.", 4, 7),
+    photoSlide("Nattes et mèches", ret("r3-fulani-meches-blondes.jpg"), "50% 15%", "Mèches blondes", "Des nattes sur le côté, et des mèches blondes relevées en chignon.", 5, 7, 140),
+    photoSlide("Retwist", ret("s8-homme-twists.jpg"), "50% 25%", "Retwist en carrés", "Le resserrage des twists, avec les raies tracées en carrés. Une coiffure pour lui.", 6, 7),
     slide("noir", `${logoTop("")}
       <div class="grow" style="display:flex;flex-direction:column;justify-content:center;gap:40px">
         ${title(["Quel motif", "vous plaît ?"], 128)}
         <p>Dites-nous ce que vous voulez, par message privé. On vous dit ce qui est possible et combien de temps cela prend.</p>
-        <img src="${trait("trait")}" style="width:100%;opacity:.6"><p class="dim">ZST Beauty Center · Fidjrossè</p></div>`, 6, 6),
+        <img src="${trait("trait")}" style="width:100%;opacity:.6"><p class="dim">ZST Beauty Center · Fidjrossè</p></div>`, 7, 7),
   ],
   "7-bienfaits-massage-pieds": [
     slide("noir", `${logoTop("Spa")}
@@ -162,11 +163,11 @@ const posts = {
     slide("noir", `${logoTop("FAQ")}
       <div class="grow" style="display:flex;flex-direction:column;justify-content:center;gap:46px">
         ${title(["Vos questions,", "nos réponses."], 140)}<img src="${trait("souligne")}" style="width:56%"></div>`, 1, 7),
-    qa("Question 1", ["Faut-il un", "rendez-vous ?"], "Non, mais c'est conseillé. Avec un rendez-vous, vous êtes sûre d'être prise à l'heure.", 2, 7),
+    qa("Question 1", ["Faut-il un", "rendez-vous ?"], "Nous recevons généralement sur rendez-vous. Écrivez-nous pour réserver votre créneau.", 2, 7),
     qa("Question 2", ["Combien de temps", "pour une", "coiffure ?"], "Cela dépend de la coiffure. On vous donne la durée avant de commencer.", 3, 7),
     qa("Question 3", ["Puis-je apporter", "mes mèches ?"], "Oui. Le salon peut aussi les fournir.", 4, 7),
     qa("Question 4", ["Accueillez-vous", "les enfants ?"], "Oui. La coiffure est proposée aux femmes, aux hommes et aux enfants.", 5, 7),
-    qa("Question 5", ["Comment", "payer ?"], "Par espèces, par carte bancaire ou par MTN Mobile Money.", 6, 7),
+    qa("Question 5", ["Comment", "payer ?"], "Par espèces ou par MTN Mobile Money. Le salon ne prend pas la carte bancaire.", 6, 7),
     slide("noir", `${logoTop("")}
       <div class="grow" style="display:flex;flex-direction:column;justify-content:center;gap:40px">
         ${title(["Une autre", "question ?"], 140)}
@@ -175,17 +176,17 @@ const posts = {
   "9-pour-lui-twists": [
     slide("dark", `<div class="top"><span class="lb">Coiffure homme</span><span class="logo"><img src="${logo}"></span></div>
       <div class="arch grow" style="margin:40px 0 46px;background-image:url(${ret("s8-homme-twists.jpg")});background-position:50% 25%"></div>
-      <div class="h" style="font-size:96px">Pour lui : <span class="it">twists.</span></div>
-      <p style="margin-top:12px;opacity:.88">Raies en carrés. Coiffure pour hommes, et aussi pour femmes et enfants.</p>`),
+      <div class="h" style="font-size:96px">Pour lui : <span class="it">retwist.</span></div>
+      <p style="margin-top:12px;opacity:.88">Le resserrage des twists, raies en carrés. Coiffure pour hommes, et aussi pour femmes et enfants.</p>`),
   ],
   "10-infos-pratiques": [
     slide("noir", `${logoTop("Cotonou")}
       <div class="grow" style="display:flex;flex-direction:column;justify-content:center;gap:46px">
         ${title(["Infos", "pratiques."], 170)}<img src="${trait("souligne")}" style="width:56%"></div>`, 1, 5),
     photoSlide("Où", photo("salon-logo-hd.jpg"), "50% 45%", "Fidjrossè, Cotonou", "4ème rue, en face de l'église Saint François d'Assise.", 2, 5),
-    qa("Quand", ["Du lundi", "au samedi."], "De 9 h à 20 h. Le dimanche, de 15 h à 20 h.", 3, 5),
-    qa("Réserver", ["Message privé,", "WhatsApp,", "téléphone."], "+229 (01) 67 70 35 35. Avec ou sans rendez-vous.", 4, 5),
-    qa("Payer", ["Espèces, carte,", "MTN Mobile Money."], "Trois façons de régler sur place.", 5, 5),
+    qa("Quand", ["Du mardi", "au samedi."], "De 9 h à 20 h. Le dimanche, à partir de 12 h. Fermé le lundi.", 3, 5),
+    qa("Réserver", ["Message privé,", "WhatsApp,", "téléphone."], "+229 (01) 67 70 35 35. Généralement sur rendez-vous.", 4, 5),
+    qa("Payer", ["Espèces ou", "MTN Mobile Money."], "Deux façons de régler sur place.", 5, 5),
   ],
 };
 

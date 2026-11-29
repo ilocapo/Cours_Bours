@@ -7,13 +7,13 @@ export type OpeningHours = {
 };
 
 export const openingHours: OpeningHours[] = [
-  { weekday: 1, label: "Lundi", opens: "09:00", closes: "20:00" },
+  { weekday: 1, label: "Lundi", opens: null, closes: null }, // fermé le lundi
   { weekday: 2, label: "Mardi", opens: "09:00", closes: "20:00" },
   { weekday: 3, label: "Mercredi", opens: "09:00", closes: "20:00" },
   { weekday: 4, label: "Jeudi", opens: "09:00", closes: "20:00" },
   { weekday: 5, label: "Vendredi", opens: "09:00", closes: "20:00" },
   { weekday: 6, label: "Samedi", opens: "09:00", closes: "20:00" },
-  { weekday: 7, label: "Dimanche", opens: "15:00", closes: "20:00" },
+  { weekday: 7, label: "Dimanche", opens: "12:00", closes: "20:00" }, // ouvre à partir de 12 h
 ];
 
 export const hoursDefined = openingHours.some((h) => h.opens && h.closes);

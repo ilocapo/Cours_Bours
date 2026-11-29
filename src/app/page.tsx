@@ -48,7 +48,7 @@ export default function Home() {
         <div className="wrap">
           <Band tone="prune" size="lg" video={salonVideo}>
             <Title lines={["Un salon,", "quatre métiers."]} />
-            <p>Une équipe compétente, à l'écoute de vos envies. Avec ou sans rendez-vous.</p>
+            <p>Une équipe compétente, à l'écoute de vos envies. Nous recevons généralement sur rendez-vous.</p>
           </Band>
         </div>
       </section>
