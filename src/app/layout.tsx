@@ -17,9 +17,9 @@ export const metadata: Metadata = {
   alternates: { canonical: "./" },
   openGraph: {
     title: site.name, description: site.slogan, type: "website", locale: "fr_FR", url: "./", siteName: site.name,
-    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Le salon ZST Beauty Center : marbre, miroirs et postes de coiffure" }],
+    images: [{ url: "/img/photos/retouches/og-zst.jpg", width: 1200, height: 630, alt: "Le salon ZST Beauty Center : marbre, miroirs et postes de coiffure" }],
   },
-  twitter: { card: "summary_large_image", title: site.name, description: site.slogan, images: ["/og.jpg"] },
+  twitter: { card: "summary_large_image", title: site.name, description: site.slogan, images: ["/img/photos/retouches/og-zst.jpg"] },
 };
 
 export const viewport: Viewport = { themeColor: "#1C1013", width: "device-width", initialScale: 1 };

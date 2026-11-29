@@ -18,8 +18,8 @@ export const categories: Category[] = [
     name: "Coiffure",
     tagline: "Femme, homme, enfant",
     intro: "Tresses, nattes, boucles, tissages et soins. Chaque coiffure se prépare avec vous, sans précipitation.",
-    image: "/img/photos/presta-nattes.jpg",
-    imagePosition: "50% 30%",
+    image: "/img/photos/retouches/s4-fulani-motif-etoile.jpg",
+    imagePosition: "50% 25%",
     picto: "tresse",
   },
   {
@@ -28,8 +28,8 @@ export const categories: Category[] = [
     name: "Spa",
     tagline: "Massage · soins du corps",
     intro: "Une cabine au calme, des gestes lents. Massages, gommages et soins du corps, le temps de souffler.",
-    image: "/img/photos/presta-soin-cuir.jpg",
-    imagePosition: "50% 40%",
+    image: "/img/photos/retouches/spa-massage-pieds.jpg",
+    imagePosition: "50% 50%",
     picto: "galets",
   },
   {
@@ -38,8 +38,8 @@ export const categories: Category[] = [
     name: "Ongles",
     tagline: "Manucure · pédicure · gel",
     intro: "Des mains et des pieds soignés, un geste précis. Manucure, pédicure, gel, french et nail art.",
-    image: "/img/photos/presta-ongles.jpg",
-    imagePosition: "50% 35%",
+    image: "/img/photos/retouches/ongles-amande-noir-or.jpg",
+    imagePosition: "50% 50%",
     picto: "vernis",
   },
   {

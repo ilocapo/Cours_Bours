@@ -4,6 +4,28 @@ const p = (file: string, alt: string, w: number, h: number, position?: string): 
   src: `/img/photos/${file}`, alt, w, h, position,
 });
 
+const r = (file: string, alt: string, w: number, h: number, position?: string): Photo => ({
+  src: `/img/photos/retouches/${file}`, alt, w, h, position,
+});
+
+// Photos retouchées des prestations : pour en changer une, modifier une seule ligne ici.
+export const retouches = {
+  bohoDosLogo: r("s1-boho-braids-dos-logo.jpg", "Boho braids longues, vues de dos, devant le logo lumineux de ZST Beauty Center", 1122, 1402, "50% 30%"),
+  bohoChatain: r("s2-boho-braids-chatain.jpg", "Boho braids châtain aux reflets rosés, vues de dos, raie en losanges, chez ZST Beauty Center", 1122, 1402, "50% 25%"),
+  bohoBlondMiel: r("s3-boho-braids-blond-miel.jpg", "Boho braids blond miel, vues de dos, chez ZST Beauty Center", 1122, 1402, "50% 25%"),
+  fulaniEtoile: r("s4-fulani-motif-etoile.jpg", "Tresses fulani : nattes collées en motif étoile, avec des perles", 1086, 1448, "50% 25%"),
+  fulaniBlondes: r("r3-fulani-meches-blondes.jpg", "Nattes sur le côté et mèches blondes relevées, chez ZST Beauty Center", 1086, 1448, "50% 25%"),
+  nattesCourbes: r("s6-nattes-collees-courbes.jpg", "Nattes collées en courbes, vues de dessus", 1086, 1448, "50% 25%"),
+  nattesProfil: r("nattes-collees-profil.jpg", "Nattes collées en courbes, vues de profil, devant le logo ZST", 1086, 1448, "50% 25%"),
+  nattesBoucles: r("s10-nattes-boucles-noires.jpg", "Nattes devant et longues boucles noires, vues de face", 1086, 1448, "50% 25%"),
+  hommeTwists: r("s8-homme-twists.jpg", "Coiffure homme : twists et raies en carrés", 1086, 1448, "50% 25%"),
+  perruqueCuivree: r("s11-perruque-lisse-cuivree.jpg", "Pose de perruque lisse châtain cuivré, chez ZST Beauty Center", 1086, 1448, "50% 25%"),
+  spaPieds: r("spa-massage-pieds.jpg", "Massage des pieds au pistolet de massage", 1086, 1448, "50% 50%"),
+  spaGommage: r("spa-gommage-sel.jpg", "Gommage des pieds au sel", 1086, 1448, "50% 50%"),
+  onglesAmande: r("ongles-amande-noir-or.jpg", "Ongles amande, french blanc et détails noir et or", 1086, 1448, "50% 50%"),
+  onglesFleurs: r("ongles-fleurs-3d-roses.jpg", "Ongles french avec des fleurs 3D roses", 1086, 1448, "50% 50%"),
+};
+
 export const photos = {
   salonVue: p("salon-vue.jpg", "Vue d'ensemble du salon ZST : marbre, lumière douce et postes de coiffure", 1534, 1025),
   salonLogo: p("salon-logo-hd.jpg", "Le logo ZST sur un mur du salon", 770, 779, "center 45%"),

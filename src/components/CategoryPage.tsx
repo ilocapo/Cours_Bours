@@ -7,19 +7,19 @@ import Pastille from "./Pastille";
 import ServiceList from "./ServiceList";
 import Title from "./Title";
 import { categories } from "@/data/categories";
-import { photos, type Photo } from "@/data/photos";
+import { photos, retouches, type Photo } from "@/data/photos";
 
 const gallery: Record<string, Photo[]> = {
-  coiffure: [photos.bohemeDos, photos.nattes, photos.boucles, photos.bouclesDos],
-  spa: [photos.cabineBlanche, photos.salonCabine, photos.salonPosteBleu],
-  ongles: [photos.ongles2, photos.pedicure, photos.ongles],
+  coiffure: [retouches.bohoBlondMiel, retouches.fulaniEtoile, retouches.fulaniBlondes, retouches.nattesProfil, retouches.nattesBoucles, retouches.nattesCourbes, retouches.hommeTwists, retouches.perruqueCuivree],
+  spa: [retouches.spaPieds, retouches.spaGommage, photos.cabineBlanche, photos.salonCabine, photos.salonPosteBleu],
+  ongles: [retouches.onglesFleurs, photos.ongles, photos.ongles2, photos.pedicure],
   esthetique: [photos.cabineBlanche, photos.salonCabine, photos.salonPostes],
 };
 // Chaque page a sa propre photo d'ouverture.
 const heroPhoto: Record<string, { photo: Photo; position: string; ratio: string }> = {
-  coiffure: { photo: photos.bohemeDos, position: "50% 15%", ratio: "4 / 5" },
+  coiffure: { photo: retouches.bohoChatain, position: "50% 25%", ratio: "4 / 5" },
   spa: { photo: photos.soinCuir, position: "50% 40%", ratio: "4 / 5" },
-  ongles: { photo: photos.ongles, position: "50% 35%", ratio: "4 / 5" },
+  ongles: { photo: retouches.onglesAmande, position: "50% 50%", ratio: "4 / 5" },
   esthetique: { photo: photos.cabineBlanche, position: "30% 50%", ratio: "4 / 5" },
 };
 const num: Record<string, string> = { coiffure: "01", spa: "02", ongles: "03", esthetique: "04" };

@@ -11,7 +11,7 @@ import Quotes from "@/components/Quotes";
 import Title from "@/components/Title";
 import Trait from "@/components/Trait";
 import { categories } from "@/data/categories";
-import { photos } from "@/data/photos";
+import { retouches } from "@/data/photos";
 import { salonVideo, videos } from "@/data/videos";
 import { site } from "@/data/site";
 
@@ -28,7 +28,7 @@ export default function Home() {
             <Trait name="souligne" tone="prune" className="hero__trait" />
           </div>
 
-          <Arch className="hero__arch" priority parallax={false} ratio="3 / 4.4" src={photos.tresses.src} alt={photos.tresses.alt} position="60% 24%" sizes="(min-width: 1024px) 42vw, 40vw" />
+          <Arch className="hero__arch" priority parallax={false} ratio="3 / 4.4" src={retouches.bohoDosLogo.src} alt={retouches.bohoDosLogo.alt} position={retouches.bohoDosLogo.position} sizes="(min-width: 1024px) 42vw, 40vw" />
 
           <div className="hero__card" id="concept">
             <Title accent={1} className="hero__card-title" lines={["La maison qui", "prend le temps."]} />
@@ -75,10 +75,10 @@ export default function Home() {
         <div className="wrap">
           <Title lines={["Fait main,", "de près."]} />
           <div className="work__grid work__grid--even">
-            <Arch frame="pleine" src={photos.boucles.src} alt={photos.boucles.alt} ratio="3 / 4" sizes={sizesGal} />
+            <Arch frame="pleine" src={retouches.nattesCourbes.src} alt={retouches.nattesCourbes.alt} position={retouches.nattesCourbes.position} ratio="3 / 4" sizes={sizesGal} />
             <Arch frame="pleine" video={videos[0]} src="" alt="" ratio="3 / 4" parallax={false} />
             <Arch frame="pleine" video={videos[1]} src="" alt="" ratio="3 / 4" parallax={false} />
-            <Arch frame="pleine" src={photos.bouclesDos.src} alt={photos.bouclesDos.alt} position={photos.bouclesDos.position} ratio="3 / 4" sizes={sizesGal} />
+            <Arch frame="pleine" src={retouches.nattesBoucles.src} alt={retouches.nattesBoucles.alt} position={retouches.nattesBoucles.position} ratio="3 / 4" sizes={sizesGal} />
           </div>
           <div className="more more--split">
             <a className="lb link-line" href={site.instagramUrl} target="_blank" rel="noopener noreferrer">Voir sur Instagram</a>

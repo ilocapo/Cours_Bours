@@ -5,12 +5,12 @@ import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import VideoBand from "@/components/VideoBand";
 import Title from "@/components/Title";
-import { photos } from "@/data/photos";
+import { photos, retouches } from "@/data/photos";
 import { site } from "@/data/site";
 
 export const metadata: Metadata = { title: "Galerie", description: "Le salon et nos réalisations : tresses, coiffures, soins et ongles." };
 
-const prestations = [photos.bohemeDos, photos.boucles, photos.bouclesDos, photos.tressesDetail, photos.tresses, photos.nattes, photos.soinCuir, photos.ongles, photos.ongles2, photos.pedicure];
+const prestations = [retouches.bohoDosLogo, retouches.bohoChatain, retouches.bohoBlondMiel, retouches.fulaniEtoile, retouches.fulaniBlondes, retouches.nattesProfil, retouches.nattesCourbes, retouches.nattesBoucles, retouches.hommeTwists, retouches.perruqueCuivree, retouches.onglesAmande, retouches.onglesFleurs, retouches.spaPieds, retouches.spaGommage, photos.bohemeDos, photos.boucles, photos.bouclesDos, photos.tressesDetail, photos.tresses, photos.nattes, photos.soinCuir, photos.ongles, photos.ongles2, photos.pedicure];
 const salon = [photos.salonVue, photos.perruques, photos.miroirLogo, photos.salonMiroirs, photos.cabineBlanche, photos.salonLavage, photos.salonPosteBleu, photos.salonCabine, photos.salonMur];
 
 export default function Page() {
