@@ -1,11 +1,12 @@
 "use server";
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { randomUUID } from "node:crypto";
 import { COOKIE, ENV_ADMIN_ID, checkPassword, makeSession } from "@/lib/admin/auth";
 import { can } from "@/lib/admin/roles";
 import { checkPasswordStrength, hashPassword, verifyPassword } from "@/lib/admin/password";
-import { ensureTestUsers, requireUser, type Current } from "@/lib/admin/session";
+import { ensureTestUsers, isPublicDemo, requireUser, type Current } from "@/lib/admin/session";
+import { clientIp, hit, isBlocked, reset } from "@/lib/ratelimit";
 import { getStore } from "@/lib/booking/store";
 import { cancelBooking, createBooking, markDone, processDue } from "@/lib/booking/service";
 import { addPayment, createInvoice, sendInvoice, statusFor } from "@/lib/booking/invoices";
@@ -22,6 +23,10 @@ import { parsePhone } from "@/lib/phone";
 import { checkEmail } from "@/lib/validate";
 
 const str = (fd: FormData, k: string) => String(fd.get(k) ?? "");
+// Valeurs autorisées : tout ce qui vient d'un formulaire est vérifié côté serveur, jamais cru sur parole.
+const METHODS: PayMethod[] = ["especes", "mtn_momo", "moov_money", "carte", "virement", "autre"];
+const payMethod = (v: string): PayMethod => (METHODS.includes(v as PayMethod) ? (v as PayMethod) : "especes");
+const SOURCES: BookingSource[] = ["comptoir", "whatsapp", "instagram", "telephone", "admin"];
 const back = (fd: FormData, d = "/admin/agenda") => { const b = str(fd, "back"); return b.startsWith("/admin") ? b : d; };
 
 // Au comptoir, un numéro saisi sans indicatif est un numéro béninois.
@@ -50,17 +55,33 @@ export async function login(_: unknown, fd: FormData): Promise<{ error: string }
   const jar = await cookies();
   const opts = { httpOnly: true, secure: process.env.NODE_ENV === "production", sameSite: "lax" as const, path: "/", maxAge: 12 * 3600 };
   if (!id || !pw) return { error: "Renseignez votre identifiant et votre mot de passe." };
+  if (id.length > 120 || pw.length > 200) return bad;
+
+  // Frein contre les robots qui devinent un mot de passe : 6 échecs par identifiant ou 25 par adresse bloquent 15 minutes.
+  const ip = clientIp(await headers());
+  const kId = `login:id:${id}`; const kIp = `login:ip:${ip}`;
+  const tooMany = { error: "Trop d'essais. Réessayez dans 15 minutes." };
+  if (isBlocked(kId) || isBlocked(kIp)) return tooMany;
+  const failed = async () => {
+    const blocked = hit(kId, 6, 15 * 60_000, 15 * 60_000) || hit(kIp, 25, 15 * 60_000, 15 * 60_000);
+    await new Promise((r) => setTimeout(r, 400 + Math.random() * 300)); // ralentit chaque essai raté
+    return blocked ? tooMany : bad;
+  };
 
   if (id === "admin") {
     if (!process.env.ADMIN_PASSWORD && process.env.NODE_ENV === "production") return { error: "Compte de secours non configuré (ADMIN_PASSWORD)." };
-    if (!checkPassword(pw)) return bad;
+    if (!checkPassword(pw)) return failed();
+    reset(kId);
     jar.set(COOKIE, await makeSession(ENV_ADMIN_ID, "super_admin"), opts);
     redirect(to);
   }
   await ensureTestUsers();
   let user;
   try { user = await (await getStore()).getUserByEmail(id); } catch { return { error: "Les comptes ne sont pas encore disponibles : exécutez la migration 0002 dans Supabase, ou connectez-vous avec l'identifiant « admin »." }; }
-  if (!user || !user.active || !verifyPassword(pw, user.passwordHash)) return bad;
+  if (!user || !user.active || !verifyPassword(pw, user.passwordHash)) return failed();
+  // Les mots de passe de démonstration sont publics : en production, on refuse tant qu'ils n'ont pas été changés.
+  if (process.env.NODE_ENV === "production" && isPublicDemo(user.email, pw)) return { error: "Ce compte utilise un mot de passe de démonstration public. Connectez-vous avec l'identifiant « admin » (variable ADMIN_PASSWORD) et changez ce mot de passe dans Comptes." };
+  reset(kId);
   jar.set(COOKIE, await makeSession(user.id, user.role), opts);
   redirect(to);
 }
@@ -150,7 +171,7 @@ export async function createManual(fd: FormData) {
     serviceId: str(fd, "serviceId"), date: str(fd, "date"), minutes: parseHHMM(str(fd, "time") || "09:00"),
     staffId: str(fd, "staffId") || null, name: str(fd, "name"), phone: withDefaultDial(str(fd, "phone")),
     email: str(fd, "email") || null, consentReminders: fd.get("consent") === "on", note: str(fd, "note"),
-    source: (str(fd, "canal") || "comptoir") as BookingSource, skipSlotCheck: true,
+    source: SOURCES.includes(str(fd, "canal") as BookingSource) ? (str(fd, "canal") as BookingSource) : "comptoir", skipSlotCheck: true,
   });
   if (!r.ok) redirect(`/admin/reservations/nouvelle?error=${encodeURIComponent(r.error)}`);
   redirect(`/admin/agenda?d=${isoToLocal(r.booking.startsAt).date}&b=${r.booking.id}`);
@@ -166,7 +187,7 @@ export async function createInvoiceAction(fd: FormData) {
   if (amount === null || amount <= 0) fail("Indiquez le montant négocié, en francs CFA.");
   const svc = (await store.listServices()).find((s) => s.id === b.serviceId);
   const label = str(fd, "label").trim() || svc?.name || "Prestation";
-  const method = (str(fd, "method") || "especes") as PayMethod;
+  const method = payMethod(str(fd, "method"));
   const inv = await createInvoice(store, { bookingId: b.id, clientId: b.clientId, staffId: b.staffId, lines: [{ label, qty: 1, unitXof: amount! }], paidXof: fd.get("paid") === "on" ? amount! : 0, method, note: str(fd, "note"), createdBy: me.name });
   await markDone(store, b);
   if (str(fd, "intent") === "send") {
@@ -176,20 +197,31 @@ export async function createInvoiceAction(fd: FormData) {
   redirect(`${target}${target.includes("?") ? "&" : "?"}ok=${encodeURIComponent(`Facture ${inv.number} enregistrée.`)}`);
 }
 
-export async function addPaymentAction(fd: FormData) {
-  await requireUser("invoices.write");
+/** Une employée ne touche qu'aux factures de ses propres prestations ; la gérante et le super admin à toutes. */
+async function invoiceAccess(me: Current, invoiceId: string) {
   const store = await getStore();
-  const amount = toXof(str(fd, "amount"));
+  const inv = await store.getInvoice(invoiceId);
+  if (!inv) redirect("/admin/factures");
+  const ok = can(me.role, "invoices.read") || (can(me.role, "invoices.write") && !!inv.staffId && inv.staffId === me.staffId);
+  if (!ok) redirect("/admin?refus=1");
+  return { store, inv };
+}
+
+export async function addPaymentAction(fd: FormData) {
+  const me = await requireUser("invoices.write");
   const id = str(fd, "id");
+  const { store } = await invoiceAccess(me, id);
+  const amount = toXof(str(fd, "amount"));
   if (amount === null || amount <= 0) redirect(`/admin/factures/${id}?erreur=${encodeURIComponent("Montant invalide.")}`);
-  await addPayment(store, id, amount!, (str(fd, "method") || "especes") as PayMethod);
+  await addPayment(store, id, amount!, payMethod(str(fd, "method")));
   redirect(`/admin/factures/${id}?ok=${encodeURIComponent("Paiement enregistré.")}`);
 }
 
 export async function sendInvoiceAction(fd: FormData) {
-  await requireUser("invoices.write");
+  const me = await requireUser("invoices.write");
   const id = str(fd, "id");
-  const r = await sendInvoice(await getStore(), id);
+  const { store } = await invoiceAccess(me, id);
+  const r = await sendInvoice(store, id);
   redirect(`/admin/factures/${id}?${r.ok ? "ok=" + encodeURIComponent("Facture envoyée par e-mail.") : "erreur=" + encodeURIComponent(r.error ?? "Échec de l'envoi.")}`);
 }
 
@@ -247,6 +279,14 @@ export async function saveSettingsAction(fd: FormData) {
   await requireUser("settings");
   const store = await getStore();
   const cur = await store.getSettings();
+  // Adresse du salon et lien d'avis : vérifiés (un lien « javascript: » ou une adresse piégée n'ont rien à faire dans un e-mail).
+  const emailIn = str(fd, "salonEmail").trim();
+  const emailCheck = emailIn ? checkEmail(emailIn) : null;
+  if (emailCheck && !emailCheck.ok) redirect(`/admin/reglages?erreur=${encodeURIComponent(emailCheck.error)}`);
+  const salonEmail = emailCheck && emailCheck.ok ? emailCheck.email : undefined;
+  const reviewIn = str(fd, "googleReviewUrl").trim();
+  if (reviewIn && !/^https:\/\/[^\s"<>]{4,500}$/.test(reviewIn)) redirect(`/admin/reglages?erreur=${encodeURIComponent("Le lien d'avis doit commencer par https://")}`);
+  const reviewUrl = reviewIn || undefined;
   await store.saveSettings({
     ...cur,
     reminderD1Hour: Math.min(23, Math.max(0, Number(fd.get("reminderD1Hour")) || 18)),
@@ -255,8 +295,8 @@ export async function saveSettingsAction(fd: FormData) {
     leadTimeMin: Math.max(0, Number(fd.get("leadTimeMin")) || 0),
     maxDaysAhead: Math.min(365, Math.max(1, Number(fd.get("maxDaysAhead")) || 60)),
     capacity: Math.max(1, Number(fd.get("capacity")) || 1),
-    salonEmail: str(fd, "salonEmail") || cur.salonEmail,
-    googleReviewUrl: str(fd, "googleReviewUrl").trim() || undefined,
+    salonEmail: salonEmail ?? cur.salonEmail,
+    googleReviewUrl: reviewUrl,
   });
   const hours = await store.getHours();
   const next: OpeningHours[] = hours.map((h) => {

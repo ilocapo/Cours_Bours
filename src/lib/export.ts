@@ -2,7 +2,10 @@
 // et « Excel » au format XML SpreadsheetML (.xls) lisible par Excel, LibreOffice et Numbers.
 export type Cell = string | number | null | undefined;
 
-const csvCell = (c: Cell) => { const s = c == null ? "" : String(c); return /[;"\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
+// Un texte qui commence par = + - @ serait lu comme une formule par Excel (un nom de cliente piégé pourrait exécuter une commande).
+// On le précède d'une apostrophe, sauf les numéros de téléphone (+229 …) et les montants négatifs.
+const neutralise = (s: string) => (/^[=+\-@\t\r]/.test(s) && !/^[+-]?[\d\s.,()]+$/.test(s) ? `'${s}` : s);
+const csvCell = (c: Cell) => { const s = c == null ? "" : neutralise(String(c)); return /[;"\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
 export const toCsv = (rows: Cell[][]) => "﻿" + rows.map((r) => r.map(csvCell).join(";")).join("\r\n");
 
 const xml = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);

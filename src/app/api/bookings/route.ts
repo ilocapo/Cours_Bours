@@ -1,12 +1,17 @@
 import { NextResponse } from "next/server";
 import { createBooking } from "@/lib/booking/service";
+import { clientIp, hit } from "@/lib/ratelimit";
 
 export const dynamic = "force-dynamic";
 
 // POST /api/bookings : réservation depuis le site.
 export async function POST(req: Request) {
+  // Anti-spam : 8 réservations par adresse et par 10 minutes au maximum.
+  if (hit(`book:${clientIp(req.headers)}`, 8, 10 * 60_000, 10 * 60_000)) return NextResponse.json({ error: "Trop de demandes. Réessayez dans quelques minutes." }, { status: 429 });
+  const raw = await req.text();
+  if (raw.length > 10_000) return NextResponse.json({ error: "Requête trop volumineuse" }, { status: 413 });
   let b: Record<string, unknown>;
-  try { b = await req.json(); } catch { return NextResponse.json({ error: "Requête invalide" }, { status: 400 }); }
+  try { b = JSON.parse(raw); if (!b || typeof b !== "object" || Array.isArray(b)) throw new Error("forme"); } catch { return NextResponse.json({ error: "Requête invalide" }, { status: 400 }); }
   if (b.website) return NextResponse.json({ ok: true, token: "ignored" }); // champ piège pour les robots
   const r = await createBooking({
     serviceId: String(b.serviceId ?? ""), date: String(b.date ?? ""), minutes: Number(b.minutes),

@@ -31,8 +31,8 @@ export async function requireUser(perm?: Perm | Perm[]): Promise<Current> {
   return me;
 }
 
-// Comptes de démonstration, créés une seule fois quand la base n'a encore aucun utilisateur.
-// À remplacer par de vrais comptes (menu Comptes) : les mots de passe de test sont connus.
+// Comptes de démonstration, pour le développement local uniquement. Ces mots de passe sont publics (dépôt ouvert) :
+// ils ne sont jamais créés en production, et un compte de production qui les utiliserait encore est refusé à la connexion.
 export const TEST_USERS: { email: string; name: string; role: Role; password: string; staff?: string }[] = [
   { email: "superadmin@zst.test", name: "Super admin (test)", role: "super_admin", password: "Super-ZST-2026" },
   { email: "gerante@zst.test", name: "Gérante (test)", role: "gerant", password: "Gerante-ZST-2026" },
@@ -40,7 +40,13 @@ export const TEST_USERS: { email: string; name: string; role: Role; password: st
   { email: "comptable@zst.test", name: "Comptable (test)", role: "comptable", password: "Compta-ZST-2026" },
 ];
 
+/** Vrai si ce couple identifiant / mot de passe est une démonstration publique. Refusé en production. */
+export function isPublicDemo(email: string, password: string): boolean {
+  return TEST_USERS.some((t) => t.email === email.trim().toLowerCase() && t.password === password);
+}
+
 export async function ensureTestUsers(): Promise<void> {
+  if (process.env.NODE_ENV === "production" && process.env.ZST_SEED_TEST_USERS !== "1") return;
   try {
     const store = await getStore();
     if ((await store.listUsers()).length > 0) return;

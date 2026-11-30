@@ -48,6 +48,9 @@ export async function createBooking(input: CreateInput, now = new Date()): Promi
   const svcs = await store.listServices();
   const svc = svcs.find((s) => s.id === input.serviceId && s.active);
   if (!svc) return { ok: false, error: "Ce rituel n'est plus proposé.", code: "invalid" };
+  // Valeurs venues du navigateur : vérifiées ici, jamais crues sur parole.
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(input.date) || !Number.isInteger(input.minutes) || input.minutes < 0 || input.minutes >= 1440) return { ok: false, error: "Date ou heure invalide.", code: "invalid" };
+  if (input.staffId && !(await store.listStaff()).some((s) => s.id === input.staffId && s.active)) return { ok: false, error: "Cette personne n'est pas disponible.", code: "invalid" };
 
   if (!input.skipSlotCheck) {
     const free = await slotsFor(store, { serviceId: svc.id, date: input.date, staffId: input.staffId }, now);
@@ -55,6 +58,11 @@ export async function createBooking(input: CreateInput, now = new Date()): Promi
   }
 
   let client = await store.findClient(phone, email);
+  // Anti-abus (réservations du site) : pas plus de 3 rendez-vous à venir pour un même numéro.
+  if (client && !input.skipSlotCheck) {
+    const upcoming = (await store.listBookings(now.toISOString())).filter((x) => x.clientId === client!.id && x.status === "confirmed").length;
+    if (upcoming >= 3) return { ok: false, error: "Vous avez déjà plusieurs rendez-vous à venir. Appelez-nous pour en ajouter un.", code: "invalid" };
+  }
   if (!client) client = { id: randomUUID(), name, phone, email, notes: "", consentReminders: input.consentReminders, createdAt: now.toISOString() };
   else client = { ...client, name: client.name || name, email: client.email ?? email, consentReminders: input.consentReminders };
   await store.saveClient(client);

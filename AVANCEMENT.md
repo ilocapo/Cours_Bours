@@ -58,3 +58,16 @@ Notes
 - Paiement mobile : en attendant, le numéro MTN / Moov du salon déjà sur le site sert pour un paiement manuel. L'acompte en ligne viendra quand le compte marchand existera.
 - Hébergement : Vercel Hobby est gratuit mais réservé à un usage non commercial dans ses conditions. Pour un salon, prévoir Cloudflare Pages (gratuit, usage commercial permis) ou Vercel Pro (environ 20 $ par mois).
 - E-mail du salon : provisoire (`emefa.capo@gmail.com`), à remplacer plus tard dans Réglages.
+
+## 7. Sécurité (audit du 30 novembre 2026, d'après les 14 tests d'un pirate)
+- ✅ Comptes de démonstration : plus jamais créés en production, et refusés à la connexion tant que leur mot de passe public n'est pas changé
+- ✅ Connexion : 6 essais ratés par identifiant (25 par adresse) bloquent 15 minutes, chaque échec est ralenti
+- ✅ Session : secret de signature dérivé de plusieurs secrets du serveur, jamais une valeur par défaut en production
+- ✅ Factures : une employée ne peut encaisser ou envoyer que ses propres factures ; modes de paiement et canaux vérifiés
+- ✅ Réservations en ligne : date, heure et personne vérifiées, taille limitée, 8 demandes par adresse et par 10 minutes, 3 rendez-vous à venir par numéro
+- ✅ Exports CSV : un nom commençant par = + - @ ne peut plus exécuter de formule dans Excel
+- ✅ Adresse du salon et lien d'avis vérifiés dans Réglages ; mot de passe de 10 caractères minimum
+- ✅ `/api/status` réservé aux personnes connectées ; secret du cron comparé en temps constant
+- ✅ En-têtes de sécurité (pas d'affichage dans un cadre étranger, pas de devinette de type de fichier, HSTS)
+- 🟡 À faire par Baruch : supprimer ou changer les comptes `@zst.test` dans la base, changer les clés collées dans la conversation, dépôt GitHub en privé
+- ⏳ Plus tard : mise à jour de Next.js 16 (alerte « moyenne » sur un outil de CSS utilisé à la construction, sans effet sur le site en ligne)

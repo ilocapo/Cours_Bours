@@ -7,7 +7,7 @@ import { longDate } from "@/lib/booking/time";
 export const metadata: Metadata = { title: "Réglages" };
 export const dynamic = "force-dynamic";
 
-export default async function Reglages({ searchParams }: { searchParams: Promise<{ ok?: string }> }) {
+export default async function Reglages({ searchParams }: { searchParams: Promise<{ ok?: string; erreur?: string }> }) {
   await requireUser("settings");
   const sp = await searchParams;
   const store = await getStore();
@@ -16,6 +16,7 @@ export default async function Reglages({ searchParams }: { searchParams: Promise
     <>
       <h1 className="bod adm__h1">Réglages</h1>
       {sp.ok && <p className="adm__ok" role="status">Réglages enregistrés.</p>}
+      {sp.erreur && <p className="adm__warn" role="alert">{sp.erreur}</p>}
       <form action={saveSettingsAction} className="adm__form">
         <h2 className="bod adm__h2">Horaires d&apos;ouverture</h2>
         <div className="adm__hours">

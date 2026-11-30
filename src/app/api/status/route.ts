@@ -1,10 +1,13 @@
 import { NextResponse } from "next/server";
 import { getStore } from "@/lib/booking/store";
+import { getCurrent } from "@/lib/admin/session";
 
 export const dynamic = "force-dynamic";
 
 // Diagnostic sans secret : indique ce qui est branché. Ne renvoie jamais de clé.
 export async function GET() {
+  // Réservé aux personnes connectées à la gestion : la configuration du serveur n'a pas à être publique.
+  if (!(await getCurrent())) return NextResponse.json({ error: "Non autorisé" }, { status: 401 });
   const out: Record<string, unknown> = {
     reservationInterneAuBuild: process.env.NEXT_PUBLIC_BOOKING_INTERNAL === "1",
     supabaseUrlPresente: !!process.env.SUPABASE_URL,

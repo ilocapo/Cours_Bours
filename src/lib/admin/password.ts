@@ -15,7 +15,8 @@ export function verifyPassword(pw: string, stored: string): boolean {
 }
 
 export function checkPasswordStrength(pw: string): string | null {
-  if (pw.length < 8) return "Le mot de passe doit faire au moins 8 caractères.";
+  if (pw.length < 10) return "Le mot de passe doit faire au moins 10 caractères.";
   if (!/[a-zA-Z]/.test(pw) || !/\d/.test(pw)) return "Utilisez des lettres et au moins un chiffre.";
+  if (/^(?:password|motdepasse|azerty|qwerty|123456)/i.test(pw)) return "Ce mot de passe est trop facile à deviner.";
   return null;
 }
