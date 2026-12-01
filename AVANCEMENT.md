@@ -1,11 +1,16 @@
 # ZST Beauty Center — état d'avancement
 
-Dernière mise à jour : 27 novembre 2026. Légende : ✅ fait · 🟡 fait, action de Baruch requise · ⏳ à faire · ❓ à confirmer.
+Dernière mise à jour : 1er décembre 2026. Légende : ✅ fait · 🟡 fait, action de Baruch requise · ⏳ à faire · ❓ à confirmer.
 
 ## 1. Site vitrine (v1)
 - ✅ Accueil immersif, animations, pages Coiffure / Spa / Ongles / La carte, mentions légales, confidentialité
 - ✅ Mobile d'abord, menu mobile, barre « Réserver »
+- ✅ Photos retouchées intégrées (accueil, coiffure, spa, ongles, galerie) et image de partage
+- ✅ Textes réécrits (accueil, à propos, univers, FAQ) : concrets, sans formules toutes faites
+- ✅ Horaires : fermé le lundi, mardi au samedi 9 h à 20 h, dimanche dès 12 h ; reçoit généralement sur rendez-vous ; paiement espèces ou MTN Mobile Money (pas de carte)
+- ✅ Adresse du site : zst-beauty-center-cotonou.vercel.app
 - ⏳ Logo HD, vraie carte des soins (prix, durées), vidéos
+- ❓ E-mail public à afficher (aujourd'hui contact@zstbeautycenter.com, domaine pas à Baruch)
 - ✅ Adresse, horaires, téléphone : déjà sur le site (confirmé par Baruch)
 
 ## 2. Réservation en ligne (v2)
@@ -25,6 +30,7 @@ Dernière mise à jour : 27 novembre 2026. Légende : ✅ fait · 🟡 fait, act
 - ✅ Pointage par code, congés, paie, Mon espace, fermetures exceptionnelles (pointage testé en ligne par Baruch)
 - ✅ Admin pensé pour le téléphone (onglets en bas, menu en tiroir), validé par Baruch
 - ✅ Migration `0003_pointage_absences.sql` lancée dans Supabase
+- 🟡 Horaires dans la base : lancer `0004_horaires.sql` dans Supabase (ou modifier dans Réglages) pour fermer le lundi et ouvrir le dimanche à 12 h
 - 🟡 Lien d'avis Google à saisir dans Réglages
 - 🟡 E-mail du salon dans Réglages
 - 🟡 Code de pointage de chaque employée (Équipe)
@@ -32,9 +38,11 @@ Dernière mise à jour : 27 novembre 2026. Légende : ✅ fait · 🟡 fait, act
 - ⏳ Vrai format de facture, IFU, PDF
 - ⏳ Fidélité, liste d'attente, caisse du jour, français/anglais, application installable
 
-## 4. Réservation par Instagram
+## 4. Instagram
+- ✅ 10 posts prêts (2 séries de 5, images 1080 × 1350 et légendes), dans `instagram/` sur la branche de développement
+- ⏳ Les publier, épingler le carrousel FAQ
 - ✅ Lien message privé `ig.me/m/zst_beauty_center`, raccourcis `/instagram` et `/whatsapp`
-- 🟡 Mettre le lien dans la bio Instagram
+- 🟡 Mettre le lien de réservation par message privé dans la bio
 
 ## 5. Sécurité et mise en ligne
 - ✅ Code sur `main`, déploiement Vercel
