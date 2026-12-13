@@ -8,7 +8,7 @@ Dernière mise à jour : 1er décembre 2026. Légende : ✅ fait · 🟡 fait, a
 - ✅ Photos retouchées intégrées (accueil, coiffure, spa, ongles, galerie) et image de partage
 - ✅ Textes réécrits (accueil, à propos, univers, FAQ) : concrets, sans formules toutes faites
 - ✅ Horaires : fermé le lundi, mardi au samedi 9 h à 20 h, dimanche dès 12 h ; reçoit généralement sur rendez-vous ; paiement espèces ou MTN Mobile Money (pas de carte)
-- ✅ Adresse du site : zst-beauty-center-cotonou.vercel.app
+- ✅ Adresse du site : cours-bours.vercel.app (le nom zst-beauty-center-cotonou n'a jamais été attribué par Vercel)
 - ⏳ Logo HD, vraie carte des soins (prix, durées), vidéos
 - ❓ E-mail public à afficher (aujourd'hui contact@zstbeautycenter.com, domaine pas à Baruch)
 - ✅ Adresse, horaires, téléphone : déjà sur le site (confirmé par Baruch)
