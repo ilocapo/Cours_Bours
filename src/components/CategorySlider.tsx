@@ -71,7 +71,7 @@ export default function CategorySlider({ tone = "iv" }: { tone?: "iv" | "prune" 
 
                 <div className="slide__menu" id={`menu-${c.slug}`} role="region" aria-label={`La carte ${c.name}`} inert={!isOpen}>
                   <div className="slide__menu-head">
-                    <h3 className="bod slide__name">{c.name}</h3>
+                    <p className="bod slide__name">{c.name}</p>
                     <button type="button" className="lb slide__close" onClick={() => setOpen(null)}>Fermer <b aria-hidden="true">–</b></button>
                   </div>
                   <ServiceList categoryId={c.id} showTitle={false} fade={false} />

@@ -5,6 +5,7 @@ import "@fontsource/jost/latin-300.css";
 import "@fontsource/jost/latin-400.css";
 import Header from "@/components/Header";
 import StickyBar from "@/components/StickyBar";
+import WhatsAppFloat from "@/components/WhatsAppFloat";
 import Motion from "@/components/Motion";
 import PageTransition from "@/components/PageTransition";
 import { site } from "@/data/site";
@@ -39,6 +40,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Header />
         <main id="main">{children}</main>
         <StickyBar />
+        <WhatsAppFloat />
         <PageTransition />
         <Motion />
       </body>

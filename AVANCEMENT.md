@@ -79,3 +79,12 @@ Notes
 - ✅ En-têtes de sécurité (pas d'affichage dans un cadre étranger, pas de devinette de type de fichier, HSTS)
 - 🟡 À faire par Baruch : supprimer ou changer les comptes `@zst.test` dans la base, changer les clés collées dans la conversation, dépôt GitHub en privé
 - ⏳ Plus tard : mise à jour de Next.js 16 (alerte « moyenne » sur un outil de CSS utilisé à la construction, sans effet sur le site en ligne)
+
+## 8. Améliorations du site (décembre 2026)
+- ✅ Bulle WhatsApp fixe, avec un message déjà rédigé selon la page (accueil, coiffure, spa, ongles, esthétique)
+- ✅ Accueil réordonné : le salon, la galerie, les avis, les univers, les questions, nous trouver
+- ✅ Bloc « Au salon » (cabine pour le spa, mèches, rendez-vous, adresse, paiement) et FAQ courte sur l'accueil
+- ✅ Mentions légales et confidentialité mises à jour (réservation en ligne, Supabase, Resend, Code du numérique du Bénin)
+- 🟡 À renseigner dans les mentions légales : forme juridique, RCCM, IFU, responsable de la publication
+- 🟡 À confirmer avec le salon avant d'afficher (déjà écrits, masqués par `ok: false`) : salon climatisé, Wi-Fi et boisson, stationnement (`src/data/confort.ts`) ; formules duo (`src/data/formules.ts`) ; FAQ cheveux lavés, acompte, dépose (`src/data/faq.ts`)
+- ⏳ Moov Money / Celtiis Cash : à ajouter si le salon les accepte ; photo de l'équipe

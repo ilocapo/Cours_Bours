@@ -12,7 +12,7 @@ import { todayLocal } from "@/lib/booking/time";
 export const metadata: Metadata = { title: "Réserver", description: "Prendre rendez-vous chez ZST Beauty Center." };
 export const dynamic = "force-dynamic";
 
-const whatsappUrl = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent("Bonjour, je souhaite prendre rendez-vous chez ZST Beauty Center.")}`;
+const whatsappUrl = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent("Bonjour ZST Beauty Center, je souhaite prendre rendez-vous au salon. Voici la prestation qui m'intéresse et mes disponibilités : ")}`;
 
 export default async function Reserver({ searchParams }: { searchParams: Promise<{ rituel?: string }> }) {
   const internal = process.env.NEXT_PUBLIC_BOOKING_INTERNAL === "1";

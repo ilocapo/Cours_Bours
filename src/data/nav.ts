@@ -13,9 +13,9 @@ export const nav = [
 export const homeNav = [
   { href: "#accueil", label: "Accueil" },
   { href: "#salon", label: "Le salon" },
-  { href: "#rituels", label: "Nos univers" },
-  { href: "#avis", label: "Avis" },
   { href: "#travail", label: "Galerie" },
+  { href: "#avis", label: "Avis" },
+  { href: "#rituels", label: "Nos univers" },
   { href: "#contact", label: "Nous trouver" },
 ];
 
@@ -29,8 +29,8 @@ export const universNav = [
 export const salonNavHome = [
   { href: "#accueil", label: "Accueil" },
   { href: "#salon", label: "Le salon" },
-  { href: "#avis", label: "Avis" },
   { href: "#travail", label: "Galerie" },
+  { href: "#avis", label: "Avis" },
   { href: "#contact", label: "Nous trouver" },
 ];
 export const salonNavPages = [

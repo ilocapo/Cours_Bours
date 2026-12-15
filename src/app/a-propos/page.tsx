@@ -21,6 +21,7 @@ export default function Page() {
             <div>
               <Title as="h1" initial accent={1} lines={["Le salon", "de Fidjrossè."]} />
               <p data-fade>ZST Beauty Center est à Fidjrossè, à Cotonou, en face de l'église Saint François d'Assise. Coiffure pour femmes, hommes et enfants, spa et massages, ongles, esthétique.</p>
+              <p data-fade style={{ marginTop: 18 }}>Au même endroit, on s'occupe de vos cheveux, de votre peau et de vos ongles. Notre équipe prend le temps de vous écouter, pour répondre à toutes vos envies.</p>
               <p data-fade style={{ marginTop: 18 }}>Nous recevons sur rendez-vous, et selon nos disponibilités si vous passez directement au salon. Écrivez-nous pour réserver votre créneau.</p>
               <div data-fade><BookingButton variant="ivoire">Réserver</BookingButton></div>
             </div>

@@ -942,3 +942,18 @@ html.motion [data-arch-band] { opacity: 0; }
   .adm__bar > .btn { align-self: flex-start; }
   .chart__scroll { margin-inline: calc(var(--pad) * -1); padding-inline: var(--pad); }
 }
+
+/* ===== Au salon (confort), formules, bulle WhatsApp ===== */
+.confort { margin-top: 64px; }
+.confort ul, .confort__list { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: 1fr; }
+.confort li, .confort__list li { display: grid; gap: 6px; padding: 20px 0; border-top: 1px solid rgba(242, 234, 223, 0.22); }
+.confort__t { font-size: 22px; line-height: 1.2; }
+.confort__d { font-size: 15px; line-height: 1.55; opacity: 0.85; }
+.sec--iv .confort li, .sec--iv .confort__list li { border-color: rgba(28, 16, 19, 0.2); }
+@media (min-width: 768px) { .confort ul, .confort__list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 56px; } }
+@media (min-width: 1280px) { .confort ul, .confort__list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.wafloat { position: fixed; right: 16px; bottom: calc(var(--bar-h) + 16px + env(safe-area-inset-bottom)); z-index: 39; display: inline-flex; align-items: center; justify-content: center; gap: 10px; width: 54px; height: 66px; padding-bottom: 6px; background: var(--iv); color: var(--prune); border: 1px solid var(--prune); border-radius: 999px 999px 0 0; box-shadow: 0 12px 30px rgba(7, 6, 6, 0.28); transition: transform 0.4s ease, box-shadow 0.4s ease; }
+.wafloat:hover { transform: translateY(-3px); box-shadow: 0 16px 36px rgba(7, 6, 6, 0.34); }
+.wafloat__t { display: none; }
+@media (min-width: 768px) { .wafloat { right: 28px; bottom: 28px; width: auto; height: 60px; padding: 0 24px 0 20px; border-radius: 999px 999px 0 0; } .wafloat__t { display: inline; } }
+@media (prefers-reduced-motion: reduce) { .wafloat { transition: none; } .wafloat:hover { transform: none; } }

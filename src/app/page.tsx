@@ -4,7 +4,11 @@ import BookingButton from "@/components/BookingButton";
 import CategorySlider from "@/components/CategorySlider";
 import Chrome from "@/components/Chrome";
 import Contact from "@/components/Contact";
+import Confort from "@/components/Confort";
+import Faq from "@/components/Faq";
 import Footer from "@/components/Footer";
+import Formules from "@/components/Formules";
+import Link from "next/link";
 import GalleryMore from "@/components/GalleryMore";
 import Pastille from "@/components/Pastille";
 import Quotes from "@/components/Quotes";
@@ -50,26 +54,11 @@ export default function Home() {
             <Title lines={["Un salon,", "quatre métiers."]} />
             <p>Une équipe passionnée qui prend le temps de chouchouter vos cheveux, votre peau et vos ongles. Nous recevons sur rendez-vous (et selon nos disponibilités si vous passez directement au salon).</p>
           </Band>
+          <Confort />
         </div>
       </section>
 
-      {/* 3. Quatre univers : diapositives en mosaïque d'arches, la carte s'ouvre au clic */}
-      <section className="sec sec--iv" id="rituels">
-        <div className="wrap">
-          <Title lines={["Tout pour votre", "mise en beauté,", "sous un même toit."]} />
-          <CategorySlider tone="iv" />
-        </div>
-      </section>
-
-      {/* 4. Avis : une citation à la fois */}
-      <section className="sec sec--prune" id="avis">
-        <div className="wrap">
-          <Chrome left="Elles en parlent" right="Avis Google" />
-          <Quotes />
-        </div>
-      </section>
-
-      {/* 5. Galerie : vidéo, photo, photo, vidéo */}
+      {/* 3. Galerie : vidéo, photo, photo, vidéo */}
       <section className="sec sec--iv work" id="travail">
         <div className="wrap">
           <Title lines={["Nos réalisations", "en images."]} />
@@ -86,10 +75,38 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 6. Nous trouver */}
-      <Contact tone="prune" />
+      {/* 4. Avis : une citation à la fois */}
+      <section className="sec sec--prune" id="avis">
+        <div className="wrap">
+          <Chrome left="Elles en parlent" right="Avis Google" />
+          <Quotes />
+        </div>
+      </section>
 
-      {/* 7. Pied de page */}
+      {/* 5. Quatre univers : diapositives en mosaïque d'arches, la carte s'ouvre au clic */}
+      <section className="sec sec--iv" id="rituels">
+        <div className="wrap">
+          <Title lines={["Tout pour votre", "mise en beauté,", "sous un même toit."]} />
+          <CategorySlider tone="iv" />
+        </div>
+      </section>
+
+      <Formules />
+
+      {/* 6. Questions fréquentes : les réponses principales, sans quitter l'accueil */}
+      <section className="sec sec--prune" id="questions">
+        <div className="wrap" style={{ maxWidth: 860 }}>
+          <Chrome left="Questions" right="Bon à savoir" />
+          <Title lines={["Vos questions,", "nos réponses."]} />
+          <Faq limit={5} />
+          <div className="more"><Link className="lb link-line" href="/faq">Toutes les questions</Link></div>
+        </div>
+      </section>
+
+      {/* 7. Nous trouver */}
+      <Contact tone="iv" />
+
+      {/* 8. Pied de page */}
       <Footer />
     </>
   );
