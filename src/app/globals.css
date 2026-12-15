@@ -223,8 +223,11 @@ html.intro .curtain__cap { animation: fade 0.9s 1s both; }
 .hero__head { grid-area: head; display: flex; flex-direction: column; gap: 22px; align-items: flex-start; }
 .hero__title { font-size: clamp(38px, 11.4vw, 48px); line-height: 1; }
 .hero__trait { width: 60%; max-width: 420px; }
+/* Un peu de relief, sans mouvement : filet ivoire sur l'arche, halo bronze et ombre douce dans la carte. */
 .hero__arch { grid-area: arch; width: 100%; aspect-ratio: auto !important; min-height: 380px; }
-.hero__card { grid-area: card; background: var(--prune); color: var(--iv); border-radius: 22px; padding: 26px 20px 26px; display: flex; flex-direction: column; align-items: flex-start; }
+.hero__arch::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; border: 1px solid rgba(242, 234, 223, 0.22); border-radius: inherit; }
+.hero__card { position: relative; isolation: isolate; overflow: hidden; grid-area: card; background: var(--prune); color: var(--iv); border: 1px solid rgba(242, 234, 223, 0.12); border-radius: 22px; padding: 26px 20px 26px; display: flex; flex-direction: column; align-items: flex-start; box-shadow: 0 22px 56px rgba(7, 6, 6, 0.14); }
+.hero__card::before { content: ""; position: absolute; z-index: -1; width: 72%; aspect-ratio: 1; right: -28%; top: -34%; border-radius: 50%; background: radial-gradient(circle, rgba(160, 122, 82, 0.18), transparent 68%); pointer-events: none; }
 .hero__card-title { font-size: clamp(19px, 5.4vw, 22px); margin-bottom: 14px; }
 .hero__card { padding-inline: 18px; }
 .hero__card p { opacity: 0.9; font-size: 13.5px; line-height: 1.65; }
