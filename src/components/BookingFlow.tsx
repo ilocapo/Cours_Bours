@@ -16,7 +16,7 @@ export type FlowProps = {
   whatsappUrl: string; initialServiceId?: string;
 };
 
-const STEPS = ["Rituel", "Date et heure", "Vos coordonnées"];
+const STEPS = ["Prestation", "Date et heure", "Vos coordonnées"];
 
 export default function BookingFlow(p: FlowProps) {
   const [step, setStep] = useState(0);
@@ -74,7 +74,7 @@ export default function BookingFlow(p: FlowProps) {
           <Link className="btn btn--ivoire btn--md lb" href={`/reservation/${done}`}>Voir mon rendez-vous</Link>
           <a className="btn btn--outline btn--md lb" href={`/api/ics/${done}`}>Ajouter à mon agenda</a>
         </div>
-        <button type="button" className="lb link-plain flow__alt" onClick={() => { setDone(null); setStep(0); setServiceId(""); setDate(""); setMinutes(null); setSlots(null); }}>Réserver un autre rituel</button>
+        <button type="button" className="lb link-plain flow__alt" onClick={() => { setDone(null); setStep(0); setServiceId(""); setDate(""); setMinutes(null); setSlots(null); }}>Réserver une autre prestation</button>
       </div>
     );
   }
@@ -88,7 +88,7 @@ export default function BookingFlow(p: FlowProps) {
       </ol>
 
       {step === 0 && (
-        <section aria-label="Choisir un rituel">
+        <section aria-label="Choisir une prestation">
           <div className="slider__tabs lb" role="tablist">
             {p.categories.map((c) => <button key={c.id} type="button" role="tab" aria-selected={cat === c.id} className={cat === c.id ? "is-on" : ""} onClick={() => setCat(c.id)}>{c.name}</button>)}
           </div>
@@ -102,7 +102,7 @@ export default function BookingFlow(p: FlowProps) {
               </li>
             ))}
           </ul>
-          <p className="lb lb--s dim flow__note">Un rituel par rendez-vous. Pour en réserver plusieurs, refaites une réservation après celle-ci.</p>
+          <p className="lb lb--s dim flow__note">Une prestation par rendez-vous. Pour en réserver plusieurs, refaites une réservation après celle-ci.</p>
         </section>
       )}
 

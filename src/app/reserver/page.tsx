@@ -9,10 +9,10 @@ import { site } from "@/data/site";
 import { getStore } from "@/lib/booking/store";
 import { todayLocal } from "@/lib/booking/time";
 
-export const metadata: Metadata = { title: "Réserver", description: "Réserver un rituel chez ZST Beauty Center." };
+export const metadata: Metadata = { title: "Réserver", description: "Prendre rendez-vous chez ZST Beauty Center." };
 export const dynamic = "force-dynamic";
 
-const whatsappUrl = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent("Bonjour, je souhaite réserver un rituel chez ZST Beauty Center.")}`;
+const whatsappUrl = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent("Bonjour, je souhaite prendre rendez-vous chez ZST Beauty Center.")}`;
 
 export default async function Reserver({ searchParams }: { searchParams: Promise<{ rituel?: string }> }) {
   const internal = process.env.NEXT_PUBLIC_BOOKING_INTERNAL === "1";
@@ -39,7 +39,7 @@ export default async function Reserver({ searchParams }: { searchParams: Promise
     <section className="sec sec--prune flowpage">
       <div className="wrap wrap--narrow">
         <Chrome left="Réservation" right="Fidjrossè · Cotonou" />
-        <Title as="h1" initial accent={1} lines={["Réserver", "un rituel."]} />
+        <Title as="h1" initial accent={1} lines={["Prendre", "rendez-vous."]} />
         <BookingFlow
           categories={categories.map((c) => ({ id: c.id, name: c.name, picto: c.picto }))}
           services={services.filter((s) => s.active).map((s) => ({ id: s.id, categoryId: s.categoryId, name: s.name, durationMin: s.durationMin }))}

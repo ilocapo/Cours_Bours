@@ -16,7 +16,7 @@ export async function toView(store: Store, b: Booking): Promise<BookingView> {
   const s = svcs.find((x) => x.id === b.serviceId);
   return {
     ...b,
-    serviceName: s?.name ?? "Rituel", durationMin: s?.durationMin ?? 60,
+    serviceName: s?.name ?? "Prestation", durationMin: s?.durationMin ?? 60,
     clientName: client?.name ?? "Cliente", clientPhone: client?.phone ?? "", clientEmail: client?.email ?? null,
     staffName: staff.find((x) => x.id === b.staffId)?.name ?? null,
   };
@@ -47,7 +47,7 @@ export async function createBooking(input: CreateInput, now = new Date()): Promi
 
   const svcs = await store.listServices();
   const svc = svcs.find((s) => s.id === input.serviceId && s.active);
-  if (!svc) return { ok: false, error: "Ce rituel n'est plus proposé.", code: "invalid" };
+  if (!svc) return { ok: false, error: "Cette prestation n'est plus proposée.", code: "invalid" };
   // Valeurs venues du navigateur : vérifiées ici, jamais crues sur parole.
   if (!/^\d{4}-\d{2}-\d{2}$/.test(input.date) || !Number.isInteger(input.minutes) || input.minutes < 0 || input.minutes >= 1440) return { ok: false, error: "Date ou heure invalide.", code: "invalid" };
   if (input.staffId && !(await store.listStaff()).some((s) => s.id === input.staffId && s.active)) return { ok: false, error: "Cette personne n'est pas disponible.", code: "invalid" };

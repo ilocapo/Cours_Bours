@@ -10,17 +10,17 @@ import Title from "@/components/Title";
 import { categories } from "@/data/categories";
 import { photos } from "@/data/photos";
 
-export const metadata: Metadata = { title: "La carte des rituels", description: "Coiffure, spa et ongles : tous les rituels et leurs durées." };
+export const metadata: Metadata = { title: "Nos prestations", description: "Coiffure, spa, ongles et esthétique : toutes nos prestations et leurs durées." };
 
 export default function Carte() {
   return (
     <>
       <section className="sec sec--prune page-hero">
         <div className="wrap">
-          <Chrome left="La carte" right="Quatre univers" />
+          <Chrome left="Nos prestations" right="Coiffure · Spa · Ongles" />
           <div className="page-hero__grid">
             <div>
-              <Title as="h1" initial accent={1} lines={["La carte", "des rituels"]} />
+              <Title as="h1" initial accent={1} lines={["Nos", "prestations"]} />
             </div>
             <Arch src={photos.salonPostes.src} alt={photos.salonPostes.alt} ratio="4 / 5" position="50% 40%" priority sizes="(min-width: 768px) 40vw, 88vw" />
           </div>
@@ -39,7 +39,7 @@ export default function Carte() {
           ))}
         </div>
         <div className="wrap more" style={{ justifyContent: "center", display: "flex" }}>
-          <BookingButton variant="prune">Réserver un rituel</BookingButton>
+          <BookingButton variant="prune">Prendre rendez-vous</BookingButton>
         </div>
       </section>
       <Contact photo={false} tone="prune" />

@@ -5,13 +5,13 @@ import { site } from "@/data/site";
 
 const cols = [
   {
-    title: "Rituels",
+    title: "Nos prestations",
     links: [
       { href: "/coiffure", label: "Coiffure" },
       { href: "/spa", label: "Spa" },
       { href: "/ongles", label: "Ongles" },
       { href: "/esthetique", label: "Esthétique" },
-      { href: "/carte", label: "La carte" },
+      { href: "/carte", label: "Toutes les prestations" },
     ],
   },
   {
@@ -35,7 +35,7 @@ export default function Footer() {
             <Link href="/" className="logo foot__logo" aria-label="ZST Beauty Center, accueil">
               <Image src="/logo/logo-zst.png" alt="ZST Beauty Center" width={64} height={64} />
             </Link>
-            <p className="foot__tag bod">Là où commence la beauté.</p>
+            <p className="foot__tag bod">{site.slogan}</p>
             <p className="foot__about">Salon de beauté afro à Fidjrossè, Cotonou : coiffure, spa, ongles et esthétique.</p>
           </div>
 

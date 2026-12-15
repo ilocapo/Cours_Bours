@@ -3,6 +3,7 @@ import { useEffect, useRef } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import gsap from "gsap";
 import Monogram from "./Monogram";
+import { site } from "@/data/site";
 
 // Un seul geste, repris partout : un panneau à bord en dôme (comme les sections) qui monte.
 //  - à l'arrivée sur l'accueil (une fois par visite) : écran noir sur le ruban de zeste, le monogramme ZST en carré,
@@ -84,7 +85,7 @@ export default function PageTransition() {
   return (
     <div ref={ref} className="curtain" aria-hidden="true">
       <div className="curtain__mono"><Monogram size={132} /></div>
-      <p className="lb curtain__cap">Là où commence la beauté.</p>
+      <p className="lb curtain__cap">{site.slogan}</p>
     </div>
   );
 }

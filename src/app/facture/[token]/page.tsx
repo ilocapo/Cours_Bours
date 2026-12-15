@@ -44,7 +44,7 @@ export default async function Facture({ params }: { params: Promise<{ token: str
       </table>
       {inv.status === "void" && <p className="invoice__void">Facture annulée</p>}
       {inv.note && <p className="dim">{inv.note}</p>}
-      <p className="lb dim invoice__thanks">Merci de votre confiance · Là où commence la beauté.</p>
+      <p className="lb dim invoice__thanks">Merci de votre confiance · {site.slogan}</p>
       <PrintButton />
     </main>
   );

@@ -24,16 +24,16 @@ export default function Home() {
       <section className="hero sec--iv" id="accueil">
         <div className="wrap hero__in">
           <div className="hero__head">
-            <Title as="h1" className="hero__title" initial lines={["Là où commence", "la beauté."]} />
+            <Title as="h1" className="hero__title" initial lines={["Prenez soin de vous,", "de la tête aux pieds."]} />
             <Trait name="souligne" tone="prune" className="hero__trait" />
           </div>
 
           <Arch className="hero__arch" priority parallax={false} ratio="3 / 4.4" src={retouches.bohoDosLogo.src} alt={retouches.bohoDosLogo.alt} position={retouches.bohoDosLogo.position} sizes="(min-width: 1024px) 42vw, 40vw" />
 
           <div className="hero__card" id="concept">
-            <Title accent={1} className="hero__card-title" lines={["ZST Beauty Center,", "à Fidjrossè."]} />
+            <Title accent={1} className="hero__card-title" lines={["ZST Beauty", "Center."]} />
             <p data-fade>
-              Coiffure, spa, ongles et esthétique, au même endroit.
+              Votre salon de beauté complet au cœur de Fidjrossè.
             </p>
             <div className="hero__pictos" data-fade>
               {categories.map((c) => <Pastille key={c.id} name={c.picto} tone="ivoire" />)}
@@ -48,7 +48,7 @@ export default function Home() {
         <div className="wrap">
           <Band tone="prune" size="lg" video={salonVideo}>
             <Title lines={["Un salon,", "quatre métiers."]} />
-            <p>Une équipe compétente, à l'écoute de vos envies. Nous recevons généralement sur rendez-vous.</p>
+            <p>Une équipe passionnée qui prend le temps de chouchouter vos cheveux, votre peau et vos ongles. Nous recevons sur rendez-vous (et selon nos disponibilités si vous passez directement au salon).</p>
           </Band>
         </div>
       </section>
@@ -56,7 +56,7 @@ export default function Home() {
       {/* 3. Quatre univers : diapositives en mosaïque d'arches, la carte s'ouvre au clic */}
       <section className="sec sec--iv" id="rituels">
         <div className="wrap">
-          <Title lines={["Quatre univers,", "une maison."]} />
+          <Title lines={["Tout pour votre", "mise en beauté,", "sous un même toit."]} />
           <CategorySlider tone="iv" />
         </div>
       </section>
@@ -72,7 +72,7 @@ export default function Home() {
       {/* 5. Galerie : vidéo, photo, photo, vidéo */}
       <section className="sec sec--iv work" id="travail">
         <div className="wrap">
-          <Title lines={["Fait main,", "de près."]} />
+          <Title lines={["Nos réalisations", "en images."]} />
           <div className="work__grid work__grid--even">
             <Arch frame="pleine" src={retouches.nattesCourbes.src} alt={retouches.nattesCourbes.alt} position={retouches.nattesCourbes.position} ratio="3 / 4" sizes={sizesGal} />
             <Arch frame="pleine" video={videos[0]} src="" alt="" ratio="3 / 4" parallax={false} />

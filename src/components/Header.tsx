@@ -135,9 +135,9 @@ export default function Header() {
           </div>
         </div>
         <div className="sheet__foot">
-          <BookingButton variant="ivoire" className="sheet__book">Réserver un rituel</BookingButton>
+          <BookingButton variant="ivoire" className="sheet__book">Prendre rendez-vous</BookingButton>
           <p className="lb sheet__info">
-            {today && today.open ? `Aujourd'hui · ${fmt(today.open)} – ${fmt(today.close)}` : "Horaires à venir"}
+            {today && today.open ? `Aujourd'hui · ${fmt(today.open)} – ${fmt(today.close)}` : "Fermé aujourd'hui · Mar – Sam 9 h – 20 h · Dim 12 h – 20 h"}
           </p>
           <p className="lb sheet__info">
             {site.phone && <a href={`tel:${site.phone.replace(/[^\d+]/g, "")}`}>{site.phone}</a>}

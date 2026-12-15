@@ -14,7 +14,7 @@ const INTERNAL = process.env.NEXT_PUBLIC_BOOKING_INTERNAL === "1";
 export const BOOKING_URL =
   process.env.NEXT_PUBLIC_BOOKING_URL ||
   (INTERNAL ? "" : site.whatsapp
-    ? `https://wa.me/${site.whatsapp}?text=${encodeURIComponent("Bonjour, je souhaite réserver un rituel chez ZST Beauty Center.")}`
+    ? `https://wa.me/${site.whatsapp}?text=${encodeURIComponent("Bonjour, je souhaite prendre rendez-vous chez ZST Beauty Center.")}`
     : "");
 
 export function bookingProps() {

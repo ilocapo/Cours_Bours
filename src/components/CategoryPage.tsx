@@ -32,7 +32,7 @@ export default function CategoryPage({ slug }: { slug: "coiffure" | "spa" | "ong
     <>
       <section className="sec sec--prune page-hero">
         <div className="wrap">
-          <Chrome left={`${num[slug]} · Rituels`} right={cat.tagline} />
+          <Chrome left={`${num[slug]} · Prestations`} right={cat.tagline} />
           <div className="page-hero__grid">
             <div>
               <Pastille name={cat.picto} tone="ivoire" />
@@ -47,8 +47,8 @@ export default function CategoryPage({ slug }: { slug: "coiffure" | "spa" | "ong
 
       <section className="sec sec--iv">
         <div className="wrap wrap--narrow">
-          <Chrome left="Les rituels" right="Durées indicatives" />
-          <Title lines={["Les rituels"]} className="block-title" />
+          <Chrome left="Les prestations" right="Durées indicatives" />
+          <Title lines={["Les prestations"]} className="block-title" />
           <ServiceList categoryId={cat.id} showTitle={false} />
           <div className="more"><BookingButton variant="prune">Réserver</BookingButton></div>
         </div>

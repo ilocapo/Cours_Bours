@@ -21,7 +21,7 @@ export default function Contact({ photo = true, tone = "iv" }: { photo?: boolean
     <section className={`sec sec--${tone} contact ${photo ? "panel" : ""}`} id="contact">
       <div className="wrap">
         <Chrome left="Nous trouver" right="Fidjrossè · Cotonou" />
-        <Title lines={["Passez nous", "voir."]} />
+        <Title lines={["Venez nous rendre", "visite à Fidjrossè."]} />
         <div className="contact__grid">
           {photo ? (
             <Arch src={photos.salonLogo.src} alt={photos.salonLogo.alt} position={photos.salonLogo.position} ratio="4 / 5" sizes="(min-width: 1024px) 34vw, 86vw" />
@@ -47,7 +47,7 @@ export default function Contact({ photo = true, tone = "iv" }: { photo?: boolean
                 <div className="lb dim">Horaires</div>
                 {hoursDefined ? (
                   <ul className="hours">
-                    {openingHours.map((h) => (
+                    {[...openingHours.slice(1), openingHours[0]].map((h) => (
                       <li key={h.weekday} className={today?.label === h.label ? "is-today" : ""}>
                         <span>{h.label}</span>
                         <span>{h.opens && h.closes ? `${h.opens.replace(":", " h ").replace(" h 00", " h")} – ${h.closes.replace(":", " h ").replace(" h 00", " h")}` : "Fermé"}</span>
@@ -58,7 +58,7 @@ export default function Contact({ photo = true, tone = "iv" }: { photo?: boolean
               </div>
             </div>
             <div className="contact__social" data-fade>
-              <p className="lb lb--s dim">Réservez aussi par message privé : Instagram, WhatsApp</p>
+              <p className="lb lb--s dim">Réservez aussi directement sur WhatsApp ou en message privé sur Instagram.</p>
               <Socials tone={tone === "iv" ? "prune" : "ivoire"} />
             </div>
             <p className="lb lb--s dim" data-fade>Paiement : {site.payments.join(" · ")}</p>

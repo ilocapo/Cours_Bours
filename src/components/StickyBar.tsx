@@ -9,7 +9,7 @@ export default function StickyBar() {
   const book = bookingProps();
   return (
     <a className="bar" {...book}>
-      <span className="lb">Réserver un rituel</span>
+      <span className="lb">Prendre rendez-vous</span>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src="/img/traits/fleche-prune.svg" alt="" aria-hidden="true" width={34} height={12} />
     </a>
