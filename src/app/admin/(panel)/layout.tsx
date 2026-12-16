@@ -18,7 +18,14 @@ export default async function Panel({ children }: { children: React.ReactNode })
         base={store.kind === "supabase" ? "Base : Supabase" : "Base : fichier local (test)"}
         logout={logout}
       />
-      <main className="adm__main" id="main">{children}</main>
+      <main className="adm__main" id="main">
+        {store.kind === "memory" && process.env.NODE_ENV === "production" && (
+          <p className="adm__warn" role="alert">
+            Attention : le site n&apos;est pas relié à la base de données. Les réservations ne sont pas conservées. Vérifiez les variables SUPABASE_URL et SUPABASE_SERVICE_ROLE_KEY dans Vercel, puis faites un « Redeploy ».
+          </p>
+        )}
+        {children}
+      </main>
     </div>
   );
 }

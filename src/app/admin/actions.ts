@@ -167,12 +167,19 @@ export async function resendConfirmation(fd: FormData) {
 
 export async function createManual(fd: FormData) {
   await requireUser("bookings.manage");
-  const r = await createBooking({
-    serviceId: str(fd, "serviceId"), date: str(fd, "date"), minutes: parseHHMM(str(fd, "time") || "09:00"),
-    staffId: str(fd, "staffId") || null, name: str(fd, "name"), phone: withDefaultDial(str(fd, "phone")),
-    email: str(fd, "email") || null, consentReminders: fd.get("consent") === "on", note: str(fd, "note"),
-    source: SOURCES.includes(str(fd, "canal") as BookingSource) ? (str(fd, "canal") as BookingSource) : "comptoir", skipSlotCheck: true,
-  });
+  let r: Awaited<ReturnType<typeof createBooking>>;
+  try {
+    r = await createBooking({
+      serviceId: str(fd, "serviceId"), date: str(fd, "date"), minutes: parseHHMM(str(fd, "time") || "09:00"),
+      staffId: str(fd, "staffId") || null, name: str(fd, "name"), phone: withDefaultDial(str(fd, "phone")),
+      email: str(fd, "email") || null, consentReminders: fd.get("consent") === "on", note: str(fd, "note"),
+      source: SOURCES.includes(str(fd, "canal") as BookingSource) ? (str(fd, "canal") as BookingSource) : "comptoir", skipSlotCheck: true,
+    });
+  } catch (e) {
+    // La base a refusé l'écriture : on le dit, au lieu d'une page d'erreur muette.
+    const m = e instanceof Error ? e.message.replace(/sb_secret_[\w-]+|eyJ[\w.-]+/g, "[clé]").slice(0, 200) : "inconnue";
+    redirect(`/admin/reservations/nouvelle?error=${encodeURIComponent("La réservation n'a pas pu être enregistrée (base de données). " + m)}`);
+  }
   if (!r.ok) redirect(`/admin/reservations/nouvelle?error=${encodeURIComponent(r.error)}`);
   redirect(`/admin/agenda?d=${isoToLocal(r.booking.startsAt).date}&b=${r.booking.id}`);
 }

@@ -21,6 +21,15 @@ export async function GET() {
     const store = await getStore();
     out.base = store.kind;
     out.prestations = (await store.listServices()).length;
+    const clean = (e: unknown) => (e instanceof Error ? e.message.replace(/sb_secret_[\w-]+|eyJ[\w.-]+/g, "[clé]").slice(0, 240) : "inconnue");
+    // Lecture, écriture : ce qu'il faut pour que les réservations s'enregistrent et s'affichent.
+    try {
+      const bks = await store.listBookings();
+      out.reservations = bks.length;
+      out.derniereReservation = bks.map((b) => b.createdAt).sort().at(-1) ?? null;
+    } catch (e) { out.lectureReservations = "échec : " + clean(e); }
+    try { await store.saveSettings(await store.getSettings()); out.ecriture = "ok"; } catch (e) { out.ecriture = "échec : " + clean(e); }
+    try { out.clientes = (await store.listClients()).length; } catch (e) { out.lectureClientes = "échec : " + clean(e); }
   } catch (e) {
     out.base = "erreur";
     out.erreurBase = e instanceof Error ? e.message.replace(/sb_secret_[\w-]+|eyJ[\w.-]+/g, "[clé]").slice(0, 200) : "inconnue";
